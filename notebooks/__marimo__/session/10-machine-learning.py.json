@@ -1,0 +1,852 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": "3e3d8b813fc826b2bcfb49becf2e817d"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "b9f6f42e3795eacd8e5df6a5cecba929",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "82ff5b7ccbac6e6659cbe7d3dfd40240",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"machine-learning\">Machine Learning</h1>\n<span class=\"paragraph\">In this notebook we train a model on a year of a shop's sales, to predict whether a customer will buy again. The models we use, logistic regression and a random forest, belong to <strong>traditional machine learning</strong>. Section 9 compares them with deep learning, which trains neural networks with many layers.</span>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>\u25b6\ufe0f</td>\n<td>Run and read</td>\n</tr>\n<tr>\n<td>\u270f\ufe0f</td>\n<td>Your turn. Add cells with the <strong>+</strong> button</td>\n</tr>\n<tr>\n<td>\ud83d\ude80</td>\n<td>This week's work</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">For a written answer, add a cell under the question, open the cell's <strong>\u22ef</strong> menu and choose <strong>Convert to Markdown</strong>.</span>\n<span class=\"paragraph\">The <strong>Going further</strong> at the end of an exercise is optional; try it once the rest is done.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "0e8f5377b155840a96de768e96b9c500",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>The steps of a machine learning project.</strong> This notebook goes through them in order. Collecting and cleaning happen once. The steps from Represent to Refine are a cycle: you represent the data, train a model, evaluate it, and refine, until another round stops helping. Then you test the model you chose, once, and put it to use.</span>\n<table>\n<thead>\n<tr>\n<th>Step</th>\n<th>What you do</th>\n<th>Section</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Ask</td>\n<td>Choose what to predict and the person who will use it</td>\n<td>1</td>\n</tr>\n<tr>\n<td>Collect</td>\n<td>Get the rows, and check that you got all of them</td>\n<td>2</td>\n</tr>\n<tr>\n<td>Clean</td>\n<td>Read what each column means, and decide what to fix</td>\n<td>3</td>\n</tr>\n<tr>\n<td>Represent</td>\n<td>Turn the rows into the table a model reads, one row for each thing you predict</td>\n<td>4</td>\n</tr>\n<tr>\n<td>Train</td>\n<td>Fit a model on rows whose answer you know</td>\n<td>5</td>\n</tr>\n<tr>\n<td>Evaluate</td>\n<td>Measure how often it is right on rows it did not train on, against a model that learns nothing</td>\n<td>5</td>\n</tr>\n<tr>\n<td>Refine</td>\n<td>Change the features or the model, and evaluate again</td>\n<td>6</td>\n</tr>\n<tr>\n<td>Test</td>\n<td>Measure the chosen model once on rows you kept aside</td>\n<td>7</td>\n</tr>\n<tr>\n<td>Use</td>\n<td>Predict for cases whose answer nobody knows yet, and show how far to trust it</td>\n<td>8</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Work with your agent the same way as in notebook 9.</strong> Try it yourself first, or write the steps in words. Then ask your agent, and ask it to explain any line you could not have written.</span>\n<span class=\"paragraph\">Full reference: <a href=\"https://inria.github.io/scikit-learn-mooc/\" rel=\"noopener noreferrer\" target=\"_blank\">Machine learning in Python with scikit-learn</a>, a free course by the people who build scikit-learn, which teaches the same steps.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "aa1f4920417e6b3cf149b19c55a0654d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"1-the-question\">1. The Question</h1>\n<span class=\"paragraph\"><strong>Which of our customers will buy again in the next three months?</strong> The marketing team asks this every quarter. A customer who will come back anyway does not need a discount, and a valuable customer who will not come back is worth a call.</span>\n<span class=\"paragraph\">Each row of the table we build is a customer on a given day. The answer we want to predict is the <strong>target</strong>: whether the customer buys anything in the 90 days after that day, a yes or a no. The facts about the customer that the model reads are its <strong>features</strong>. A model that predicts a category, such as yes or no, is a <strong>classification</strong> model.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "3d1662d1fcf9e846302ea4d0dc39f4e1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"2-collect-the-data\">2. Collect the Data</h1>\n<span class=\"paragraph\"><strong>Online Retail</strong> is every sale of a UK online shop between 1 December 2010 and 9 December 2011. The shop sells giftware, and most of its customers are wholesalers. The Python handbook's chapter <a href=\"https://oim7510.github.io/handbooks/python/03-data/\" rel=\"noopener noreferrer\" target=\"_blank\">Data</a> uses the same file.</span>\n<blockquote>\n<span class=\"paragraph\">Chen, D. (2015). <em>Online Retail</em> [Dataset]. UCI Machine Learning Repository. <a href=\"https://doi.org/10.24432/C5BW33\" rel=\"noopener noreferrer\" target=\"_blank\">https://doi.org/10.24432/C5BW33</a>. Licensed CC BY 4.0.</span>\n</blockquote>\n<span class=\"paragraph\">\u25b6\ufe0f The next cell downloads the file from the course website into your <code>data</code> folder the first time you run it, and reads it.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "f37f9e0eae6fb6b869414548c27e02d2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='ae00f166-0634-aebf-2964-70797eb0f0dc'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;85123A&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;WHITE HANGING HEART T-LIGHT HOLDER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:2.55,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;71053&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;WHITE METAL LANTERN&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84406B&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;CREAM CUPID HEARTS COAT HANGER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:8,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:2.75,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84029G&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;KNITTED UNION FLAG HOT WATER BOTTLE&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84029E&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;RED WOOLLY HOTTIE WHITE HEART.&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22752&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;SET 7 BABUSHKA NESTING BOXES&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:2,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:7.65,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;21730&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;GLASS STAR FROSTED T-LIGHT HOLDER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:4.25,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536366&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22633&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;HAND WARMER UNION JACK&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:28:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.85,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536366&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22632&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;HAND WARMER RED POLKA DOT&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:28:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.85,&#92;&quot;CustomerID&#92;&quot;:17850.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536367&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84879&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;ASSORTED COLOUR BIRD ORNAMENT&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:32,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:34:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.69,&#92;&quot;CustomerID&#92;&quot;:13047.0,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;}]&quot;' data-total-rows='541909' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;InvoiceNo&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;StockCode&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Description&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;InvoiceDate&quot;,[&quot;datetime&quot;,&quot;datetime[\u03bcs]&quot;]],[&quot;UnitPrice&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;CustomerID&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;Country&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "1cae8c7e8ca8d02566f2a41d4f96d84a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Check that you got every row.</strong> The <a href=\"https://archive.ics.uci.edu/dataset/352/online+retail\" rel=\"noopener noreferrer\" target=\"_blank\">dataset's page</a> says it has 541,909 rows, so we count ours, and read the first and last dates.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "a05c2fb17f3e2be752a0cf2e5438677d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='BYtC-0' random-id='eadb1c6c-2fee-f23c-a4a7-0cec90736e79'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;rows&#92;&quot;:541909,&#92;&quot;first&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;last&#92;&quot;:&#92;&quot;2011-12-09 12:50:00&#92;&quot;}]&quot;' data-total-rows='1' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;rows&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;first&quot;,[&quot;datetime&quot;,&quot;datetime[\u03bcs]&quot;]],[&quot;last&quot;,[&quot;datetime&quot;,&quot;datetime[\u03bcs]&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "9424638cf49fcd822fd2c124b8db509c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"3-clean-the-data\">3. Clean the Data</h1>\n<span class=\"paragraph\"><strong>Start with a data dictionary</strong>: a table that states what each column means and its unit. This one comes from the dataset's page and from looking at the rows.</span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>What it is</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>InvoiceNo</code></td>\n<td>The invoice. A number starting with <code>C</code> is a cancelled invoice</td>\n</tr>\n<tr>\n<td><code>StockCode</code>, <code>Description</code></td>\n<td>The product</td>\n</tr>\n<tr>\n<td><code>Quantity</code></td>\n<td>Units on this line of the invoice. Negative on a cancelled invoice</td>\n</tr>\n<tr>\n<td><code>InvoiceDate</code></td>\n<td>The date and time of the invoice</td>\n</tr>\n<tr>\n<td><code>UnitPrice</code></td>\n<td>The price of one unit, in pounds sterling</td>\n</tr>\n<tr>\n<td><code>CustomerID</code></td>\n<td>The customer. Missing on some rows</td>\n</tr>\n<tr>\n<td><code>Country</code></td>\n<td>The customer's country</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Each row is a line on an invoice, one product in one order, and an invoice usually has several lines.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "4146dd30d0a355bf740006266550854b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Check for missing values.</strong> Each number below counts the missing values in one column.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "339424869088f111eb318528948284bb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='emfo-0' random-id='6597ef20-3d3d-575d-e600-e38e9168c6f1'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;InvoiceNo&#92;&quot;:0,&#92;&quot;StockCode&#92;&quot;:0,&#92;&quot;Description&#92;&quot;:1454,&#92;&quot;Quantity&#92;&quot;:0,&#92;&quot;InvoiceDate&#92;&quot;:0,&#92;&quot;UnitPrice&#92;&quot;:0,&#92;&quot;CustomerID&#92;&quot;:135080,&#92;&quot;Country&#92;&quot;:0}]&quot;' data-total-rows='1' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;InvoiceNo&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;StockCode&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;Description&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;InvoiceDate&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;UnitPrice&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;CustomerID&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;Country&quot;,[&quot;integer&quot;,&quot;u32&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "bea5415b0fcd75ca5e1e87c2a1daadf2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Decision: keep only the rows with a customer.</strong> About a quarter of the rows have no <code>CustomerID</code>. We predict what a customer does, and a sale we cannot tie to a customer tells us nothing about any of them.</span>\n<span class=\"paragraph\"><strong>Decision: drop exact duplicates.</strong> A row identical to another in every column, the same product on the same invoice at the same minute, is most likely the same line recorded twice.</span>\n<span class=\"paragraph\"><strong>Decision: drop lines with a price of zero.</strong> Among the rows with a customer there are 40. They add nothing to what a customer spent, and the data does not say why the products on them were free, so we do not count them as purchases.</span>\n<span class=\"paragraph\">The next cell applies the decisions in that order, and prints the number of rows after each.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "f6bd147c42715233ac34e783aeed3c51",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"all rows\": 541909, \"with a customer\": 406829, \"without duplicates\": 401604, \"with a price\": 401564}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "1a7f976d4080af931d472541577b7710",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Look at the extremes before deciding they are errors.</strong> The next cell lists the two largest quantities in the data, and the two smallest.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "44981ad9259ef6e1628e2196cd5418d4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ZHCJ-0' random-id='246f44a8-09c2-8f6b-be93-d6e0d42a3cce'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;C581484&#92;&quot;,&#92;&quot;CustomerID&#92;&quot;:16446.0,&#92;&quot;Quantity&#92;&quot;:-80995,&#92;&quot;UnitPrice&#92;&quot;:2.08,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2011-12-09 09:27:00&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;C541433&#92;&quot;,&#92;&quot;CustomerID&#92;&quot;:12346.0,&#92;&quot;Quantity&#92;&quot;:-74215,&#92;&quot;UnitPrice&#92;&quot;:1.04,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2011-01-18 10:17:00&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;581483&#92;&quot;,&#92;&quot;CustomerID&#92;&quot;:16446.0,&#92;&quot;Quantity&#92;&quot;:80995,&#92;&quot;UnitPrice&#92;&quot;:2.08,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2011-12-09 09:15:00&#92;&quot;},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;541431&#92;&quot;,&#92;&quot;CustomerID&#92;&quot;:12346.0,&#92;&quot;Quantity&#92;&quot;:74215,&#92;&quot;UnitPrice&#92;&quot;:1.04,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2011-01-18 10:01:00&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;InvoiceNo&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;CustomerID&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;UnitPrice&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;InvoiceDate&quot;,[&quot;datetime&quot;,&quot;datetime[\u03bcs]&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "d71de833bbe0b1ab809127790cf9f22d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Customer 12346 ordered 74,215 units on 18 January 2011 and cancelled the order 16 minutes later, and customer 16446 did the same with 80,995 units on 9 December. If we dropped the cancelled invoices and kept the orders they cancel, these two would look like the shop's biggest buyers.</span>\n<span class=\"paragraph\"><strong>Decision: keep the cancelled lines, and count spending net of them.</strong> A cancelled line has a negative quantity, so adding up quantity times price over all of a customer's lines gives what the customer kept. For when a customer bought and how many orders they placed, we count only the invoices that were not cancelled.</span>\n<span class=\"paragraph\">The next cell builds the clean table. It turns <code>CustomerID</code> into a whole number, because it is a label and a decimal point in it means nothing, and adds the amount of each line and whether it was cancelled.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "c4d265326e7b37e2174d147b23021d2f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='qnkX-0' random-id='67acc46d-3628-07cc-189d-e7b47df4a9f1'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;85123A&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;WHITE HANGING HEART T-LIGHT HOLDER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:2.55,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:15.299999999999999,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;71053&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;WHITE METAL LANTERN&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:20.34,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84406B&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;CREAM CUPID HEARTS COAT HANGER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:8,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:2.75,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:22.0,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84029G&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;KNITTED UNION FLAG HOT WATER BOTTLE&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:20.34,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84029E&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;RED WOOLLY HOTTIE WHITE HEART.&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:3.39,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:20.34,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22752&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;SET 7 BABUSHKA NESTING BOXES&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:2,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:7.65,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:15.3,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536365&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;21730&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;GLASS STAR FROSTED T-LIGHT HOLDER&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:26:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:4.25,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:25.5,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536366&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22633&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;HAND WARMER UNION JACK&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:28:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.85,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:11.100000000000001,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536366&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;22632&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;HAND WARMER RED POLKA DOT&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:28:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.85,&#92;&quot;CustomerID&#92;&quot;:17850,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:11.100000000000001,&#92;&quot;cancelled&#92;&quot;:false},{&#92;&quot;InvoiceNo&#92;&quot;:&#92;&quot;536367&#92;&quot;,&#92;&quot;StockCode&#92;&quot;:&#92;&quot;84879&#92;&quot;,&#92;&quot;Description&#92;&quot;:&#92;&quot;ASSORTED COLOUR BIRD ORNAMENT&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:32,&#92;&quot;InvoiceDate&#92;&quot;:&#92;&quot;2010-12-01 08:34:00&#92;&quot;,&#92;&quot;UnitPrice&#92;&quot;:1.69,&#92;&quot;CustomerID&#92;&quot;:13047,&#92;&quot;Country&#92;&quot;:&#92;&quot;United Kingdom&#92;&quot;,&#92;&quot;amount&#92;&quot;:54.08,&#92;&quot;cancelled&#92;&quot;:false}]&quot;' data-total-rows='401564' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;InvoiceNo&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;StockCode&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Description&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;InvoiceDate&quot;,[&quot;datetime&quot;,&quot;datetime[\u03bcs]&quot;]],[&quot;UnitPrice&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;CustomerID&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;Country&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;amount&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;cancelled&quot;,[&quot;boolean&quot;,&quot;bool&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "55360a0a4bce3611176956fd904cf121",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"4-represent-the-customers\">4. Represent the Customers</h1>\n<span class=\"paragraph\">A model reads one row for each thing it predicts, and we predict customers, so we summarize each customer's lines into one row. Marketing has a name for the three summaries that matter most, <strong>RFM</strong>:</span>\n<ul>\n<li><strong>Recency</strong>: days since the customer's last purchase</li>\n<li><strong>Frequency</strong>: how many orders the customer placed</li>\n<li><strong>Monetary</strong>: how much the customer spent, net of cancellations</li>\n</ul>\n<span class=\"paragraph\">We add two more: how many days the customer has been buying from the shop, and whether the customer is in the UK.</span>\n<span class=\"paragraph\"><strong>Decision: features come only from before the day we predict.</strong> On 1 June, the shop knows every sale up to 31 May and nothing after. A feature computed from a later sale would use information the model cannot have when it makes a real prediction, which is called <strong>data leakage</strong>. Full reference: <a href=\"https://scikit-learn.org/stable/common_pitfalls.html\" rel=\"noopener noreferrer\" target=\"_blank\">Common pitfalls and recommended practices</a> in scikit-learn's documentation.</span>\n<span class=\"paragraph\">\u25b6\ufe0f <code>customer_table</code> takes a day, the <strong>cutoff</strong>. It computes the features from the lines before the cutoff, and the target from the 90 days after it. A customer whose net spending is zero or less, because everything was cancelled, bought nothing, so the function leaves them out. It sorts the customers, so that the table, and every number after it, comes out the same each time you run it.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "19543e2139689b688cb9bd61907e9afa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "baa9bf690b8fd02432ab95c579538278",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Split by time.</strong> Our model will predict the future, so we test it the same way. The <strong>training</strong> customers are the table on 1 June 2011, whose answers are the purchases in the 90 days from 1 June to 29 August. The <strong>test</strong> customers are the table on 1 September, whose answers are the purchases in the 90 days from 1 September to 29 November. No step until section 7 looks at the test customers, so their result at the end is an honest estimate of how the model does on a quarter it has never seen.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "af42426d0e884ef1fe2e76f04d2bd665",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='3f5cd11f-8288-fef6-9868-898c0c198ddc'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;CustomerID&#92;&quot;:12347,&#92;&quot;days_since_last&#92;&quot;:54,&#92;&quot;days_as_customer&#92;&quot;:175,&#92;&quot;orders&#92;&quot;:3,&#92;&quot;spend&#92;&quot;:1823.43,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:1},{&#92;&quot;CustomerID&#92;&quot;:12348,&#92;&quot;days_since_last&#92;&quot;:56,&#92;&quot;days_as_customer&#92;&quot;:166,&#92;&quot;orders&#92;&quot;:3,&#92;&quot;spend&#92;&quot;:1487.24,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12350,&#92;&quot;days_since_last&#92;&quot;:118,&#92;&quot;days_as_customer&#92;&quot;:118,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:334.4,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12352,&#92;&quot;days_since_last&#92;&quot;:70,&#92;&quot;days_as_customer&#92;&quot;:104,&#92;&quot;orders&#92;&quot;:5,&#92;&quot;spend&#92;&quot;:601.18,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12353,&#92;&quot;days_since_last&#92;&quot;:12,&#92;&quot;days_as_customer&#92;&quot;:12,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:89.0,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12354,&#92;&quot;days_since_last&#92;&quot;:40,&#92;&quot;days_as_customer&#92;&quot;:40,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:1079.4,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12355,&#92;&quot;days_since_last&#92;&quot;:22,&#92;&quot;days_as_customer&#92;&quot;:22,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:459.4,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12356,&#92;&quot;days_since_last&#92;&quot;:53,&#92;&quot;days_as_customer&#92;&quot;:133,&#92;&quot;orders&#92;&quot;:2,&#92;&quot;spend&#92;&quot;:2753.08,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:0},{&#92;&quot;CustomerID&#92;&quot;:12359,&#92;&quot;days_since_last&#92;&quot;:113,&#92;&quot;days_as_customer&#92;&quot;:139,&#92;&quot;orders&#92;&quot;:2,&#92;&quot;spend&#92;&quot;:2350.61,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:1},{&#92;&quot;CustomerID&#92;&quot;:12360,&#92;&quot;days_since_last&#92;&quot;:8,&#92;&quot;days_as_customer&#92;&quot;:8,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:1083.58,&#92;&quot;uk&#92;&quot;:0,&#92;&quot;bought_again&#92;&quot;:1}]&quot;' data-total-rows='2707' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;CustomerID&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;days_since_last&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;days_as_customer&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;orders&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;spend&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;uk&quot;,[&quot;integer&quot;,&quot;i8&quot;]],[&quot;bought_again&quot;,[&quot;integer&quot;,&quot;i8&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "a7bf29a6e82cc96a75de42031a4f7d29",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In the chart, each bar is the share of training customers who bought again, by how many orders they had placed. The last bar holds every customer with 10 orders or more. The share climbs fast over the first few orders and then flattens.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "428c2747cd4f7c4fc33034592487a765",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "71804e32796d87e8f3c87c19a8c7664a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The next chart groups the same customers by the days since their last order, in steps of 30 days: the bar labeled 0 holds 0 to 29 days, and the last bar 150 days or more. The longer a customer has gone without an order, the smaller the share who bought again.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "6e9ab519ce91dc3776ba2d82a13d5dc9",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "3453ed947a762fb77546d575e90b27c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">A <strong>logarithm</strong> measures differences in percent, so going from 1 order to 2 counts as much as going from 10 to 20, which matches the flattening in the first chart. The next cell takes the logarithm of the orders and of the spending. We make every feature we may want now, and each model picks the columns it reads.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "82b769798d9f77feec5c8f9ad8d97a3a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[2707, 3304]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "173edd75afa6c6b1fc64300d35cfaf14",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Set up scikit-learn once.</strong> The models come from <strong>scikit-learn</strong>, a widely used Python library for this kind of machine learning.</span>\n<ol>\n<li>In a Terminal in the root folder of your repository, run <code>uv add scikit-learn statsmodels</code>.</li>\n<li>Run the next cell again. It imports the parts of scikit-learn this notebook uses.</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "294520583cf10be0fdf46b0d5f4b861e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "fcde2fddda939264f30ece3e47b0a3a8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"5-train-and-evaluate\">5. Train and Evaluate</h1>\n<span class=\"paragraph\">A model is trained, or <strong>fit</strong>, on rows whose answer we know, and then <strong>predicts</strong> the answer for rows it has not seen. To compare models without touching the test customers, we use <strong>cross-validation</strong>: split the training customers into five parts, train on four, measure the result on the fifth, do that five times so that each part is measured once, and average the results.</span>\n<span class=\"paragraph\">The result we measure is the <strong>accuracy</strong>: the share of customers whose answer the model predicts correctly. The average over the five parts is the <strong>validation accuracy</strong>.</span>\n<span class=\"paragraph\">\u25b6\ufe0f <code>validation_accuracy</code> takes a model and the columns it reads, and returns its validation accuracy.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "297c6bfab6f5dd88cb099d5006a25e7c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "8210e9cab2ecd5fc53d59b31ec2a5244",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>First, a model that learns nothing.</strong> A <strong>baseline</strong> is the simplest prediction you could make without a model, and a model worth using has to beat it. <code>DummyClassifier</code> predicts the answer most common among the customers it trained on, for every customer, whatever the features say.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "631833632a572970ee76b85051bedc34",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>0.506</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "2ef4a577eb901d7f97310f70125ac91a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">About half the training customers bought again, so a baseline that always answers no is right about half the time.</span>\n<span class=\"paragraph\"><strong>Now a model that learns.</strong> <code>LogisticRegression</code>, despite its name, is a classification model. It fits a line through the features, turns the line's value into a chance between 0 and 1, and predicts yes when the chance is above one half. It starts with recency and frequency.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "667082840914e2d62588a2a430e1aa08",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>0.695</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "70a9ba2f261697fd51e62db26f368f42",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The model is right for about 70 customers in 100, against about 51 for the baseline.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kqZH",
+      "code_hash": "e279ad195844618a8332801ec633dbcf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"a-each-feature-alone\">\u270f\ufe0f A \u00b7 Each Feature Alone</h2>\n<ol>\n<li>Add a cell that computes the validation accuracy of a logistic regression that reads <code>days_since_last</code> alone. <em>Check yourself: 0.634.</em></li>\n<li>Do the same for <code>log_orders</code> alone. In a markdown cell under it, explain which of the two features tells the model more about whether a customer comes back, and the number that shows it.</li>\n</ol>\n<span class=\"paragraph\"><strong>Going further.</strong> Change <code>days=90</code> in <code>customer_table</code> to <code>days=30</code> and run the notebook again. How do the baseline and the model change? In a markdown cell, explain why.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wAgl",
+      "code_hash": "c343bd9cbf425997f90f138a08fac7fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"6-refine\">6. Refine</h1>\n<span class=\"paragraph\"><strong>More features.</strong> The next cell adds the rest of RFM, the spending, and the two other features: how long the customer has been buying, and whether they are in the UK.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "rEll",
+      "code_hash": "edf2e8fc60b08caface4d79217e8b644",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>0.695</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dGlV",
+      "code_hash": "c2b0686c3fa6f180ea55b30c3ede1dc3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The validation accuracy does not move. For predicting whether a customer comes back, the new features add nothing that recency and frequency do not already carry.</span>\n<span class=\"paragraph\"><strong>A more flexible model.</strong> A line cannot follow a curve or a step. A <strong>random forest</strong> builds 100 decision trees, each asking questions such as \"did the customer buy in the last 30 days?\", and takes a vote among them. The next cell computes the forest's accuracy twice: its validation accuracy, and its accuracy on the training customers it learned from.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SdmI",
+      "code_hash": "1bebcf5fb5f8676ef0795971a3481005",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"validation\": \"text/plain+float:0.638\", \"training customers\": \"text/plain+float:1.0\"}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lgWD",
+      "code_hash": "db58db2169701ecf4181ded41d490eaa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">On the customers it trained on, the forest is right every time. On customers it did not train on, it is right about 64 times in 100, worse than the logistic regression. Its trees grew until each one memorized its training customers, noise included, and the noise does not carry over to other customers. A model whose result on its training rows is far better than its validation result is <strong>overfitting</strong>, and the validation result is the number that counts.</span>\n<span class=\"paragraph\"><strong>Refine the model.</strong> <code>min_samples_leaf=10</code> lets a tree split a group of customers only when each of the two new groups has at least 10 customers, so it cannot memorize single customers.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yOPj",
+      "code_hash": "5f3933ba97041ddc8364df034d479e80",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>0.686</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fwwy",
+      "code_hash": "91d1ea2f44f5188db0de17dff2890125",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The limit helps the forest, and it still does not beat the logistic regression on recency and frequency alone. Your numbers for the forest may differ in the third decimal, because the forest's random choices can change between versions of scikit-learn.</span>\n<span class=\"paragraph\">The next chart puts the three models side by side, each with two bars: its accuracy on the training customers it learned from, and its validation accuracy. The gap between a model's two bars is how much it overfits.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LJZf",
+      "code_hash": "8c17bd00464b89313c2db11fad45e1d5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "urSm",
+      "code_hash": "c63708cf5a0aeb0d99be40f143616df2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>The choice.</strong> More features and a more flexible model did not help, so we keep the simplest model that does as well as any: the logistic regression on <code>first_features</code>. It is also the one you can read. The next cell fits it on the training customers and shows a <strong>coefficient</strong> for each feature.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "jxvo",
+      "code_hash": "bf77946e9f4a42176ced59942ee4c9f3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"days_since_last\": \"text/plain+float:-0.004\", \"log_orders\": \"text/plain+float:1.293\"}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mWxS",
+      "code_hash": "ba34d6df41f355faf32b6ced0e0c9a5f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Read the signs. The coefficient on <code>days_since_last</code> is negative: the longer since a customer's last purchase, the lower the chance they come back. The coefficient on <code>log_orders</code> is positive: the more orders, the higher the chance. Exercise B asks whether another model would change your choice.</span>\n<span class=\"paragraph\">The next chart draws the chance the model gives a customer, by days since the last order, with a line for customers with 1, 2, 5 and 10 orders. Each line falls slowly, and the lines sit far apart: at 90 days, the chance is about 0.29 with one order and about 0.89 with ten.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "CcZR",
+      "code_hash": "ff20af68247573dd55206417bbd89e1a",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "YWSi",
+      "code_hash": "2170070e8760c4a3fd0d0d091acaaf8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"b-another-model\">\u270f\ufe0f B \u00b7 Another Model</h2>\n<ol>\n<li>Add a cell that computes the validation accuracy of <code>HistGradientBoostingClassifier(random_state=0)</code> on <code>more_features</code>. Import it from <code>sklearn.ensemble</code>. It builds its trees one after another, each correcting the errors of the ones before it. <em>Check yourself: about 0.66; your version of scikit-learn may give a slightly different number.</em></li>\n<li>Compute its accuracy on the training customers, as the forest's cell does. Is it overfitting?</li>\n<li>In a markdown cell, name the model you would give the marketing team, and the numbers that justify it. Compare only validation accuracies: the test customers stay aside.</li>\n</ol>\n<span class=\"paragraph\"><strong>Going further.</strong> Add a feature of your own to <code>customer_table</code>, such as the number of different products a customer bought, or the average size of their orders, and see whether it helps.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "zlud",
+      "code_hash": "210f00eb4d640ce5df09e856fa2fd56a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"7-the-test\">7. The Test</h1>\n<span class=\"paragraph\">The cycle is done and the model is chosen, so now we measure it on the test customers, once: the table on 1 September, a quarter the model has never seen. This is the number to report. If we changed the model because of it, the test customers would become part of the choosing, and the number would no longer estimate how the model does on a new quarter. In the words of scikit-learn's <a href=\"https://scikit-learn.org/stable/common_pitfalls.html\" rel=\"noopener noreferrer\" target=\"_blank\">Common pitfalls and recommended practices</a>, \"test data should never be used to make choices about the model\".</span>\n<span class=\"paragraph\">The next cell measures the chosen model and, beside it, the baseline.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "tZnO",
+      "code_hash": "5df63c3bfa25bfb821a385453a46ebca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"chosen model\": \"text/plain+float:0.674\", \"baseline\": \"text/plain+float:0.437\", \"share who bought again\": \"text/plain+float:0.563\"}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xvXZ",
+      "code_hash": "22156a101f6b0ba1743f0be94a7d78e0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The chosen model is right for about 67 test customers in 100, a little below its validation accuracy. The baseline fell further, to about 44 in 100. The test quarter runs up to Christmas, a giftware shop's busiest season, so more customers bought again than in the summer, and a baseline that always answers no is wrong more often. The model's accuracy fell much less. A model trained on one quarter and used in another is the usual situation, and it is why a model in a product is trained again as new answers arrive.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "CLip",
+      "code_hash": "501868e1c57f82d2f639482c161c7d0c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"8-a-prediction-in-a-product\">8. A Prediction in a Product</h1>\n<span class=\"paragraph\">The data ends on 9 December 2011, and nobody in it knows who will buy in the next three months. That is the question from section 1, asked for real.</span>\n<span class=\"paragraph\">With the test done, the product can learn from the latest quarter whose answers are known, the test customers. The next cell builds the customer table on 10 December, trains the chosen kind of model, a logistic regression on <code>first_features</code>, on the September table, and gives every customer a <strong>chance</strong> of buying again: <code>predict_proba</code> returns the model's chance for each answer, and the cell keeps the chance of yes.</span>\n<span class=\"paragraph\">The table on 10 December has a <code>bought_again</code> column too, and every value in it is 0, because the data has no sales after 9 December. The cell drops it.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YECM",
+      "code_hash": "f5fdf1c9015f34fea0c3f75d43184061",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='YECM-0' random-id='66141e83-2033-58dd-7f7e-4b51924cd34e'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;CustomerID&#92;&quot;:12347,&#92;&quot;days_since_last&#92;&quot;:2,&#92;&quot;orders&#92;&quot;:7,&#92;&quot;spend&#92;&quot;:4310.0,&#92;&quot;chance&#92;&quot;:0.86},{&#92;&quot;CustomerID&#92;&quot;:12348,&#92;&quot;days_since_last&#92;&quot;:75,&#92;&quot;orders&#92;&quot;:4,&#92;&quot;spend&#92;&quot;:1797.24,&#92;&quot;chance&#92;&quot;:0.74},{&#92;&quot;CustomerID&#92;&quot;:12349,&#92;&quot;days_since_last&#92;&quot;:18,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:1757.55,&#92;&quot;chance&#92;&quot;:0.45},{&#92;&quot;CustomerID&#92;&quot;:12350,&#92;&quot;days_since_last&#92;&quot;:310,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:334.4,&#92;&quot;chance&#92;&quot;:0.23},{&#92;&quot;CustomerID&#92;&quot;:12352,&#92;&quot;days_since_last&#92;&quot;:36,&#92;&quot;orders&#92;&quot;:8,&#92;&quot;spend&#92;&quot;:1545.41,&#92;&quot;chance&#92;&quot;:0.87},{&#92;&quot;CustomerID&#92;&quot;:12353,&#92;&quot;days_since_last&#92;&quot;:204,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:89.0,&#92;&quot;chance&#92;&quot;:0.3},{&#92;&quot;CustomerID&#92;&quot;:12354,&#92;&quot;days_since_last&#92;&quot;:232,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:1079.4,&#92;&quot;chance&#92;&quot;:0.28},{&#92;&quot;CustomerID&#92;&quot;:12355,&#92;&quot;days_since_last&#92;&quot;:214,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:459.4,&#92;&quot;chance&#92;&quot;:0.29},{&#92;&quot;CustomerID&#92;&quot;:12356,&#92;&quot;days_since_last&#92;&quot;:22,&#92;&quot;orders&#92;&quot;:3,&#92;&quot;spend&#92;&quot;:2811.43,&#92;&quot;chance&#92;&quot;:0.71},{&#92;&quot;CustomerID&#92;&quot;:12357,&#92;&quot;days_since_last&#92;&quot;:33,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:6207.67,&#92;&quot;chance&#92;&quot;:0.44}]&quot;' data-total-rows='4317' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;CustomerID&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;days_since_last&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;orders&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;spend&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;chance&quot;,[&quot;number&quot;,&quot;f64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "cEAS",
+      "code_hash": "c512bac3bd22a5e4f627168311b517b7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>A list for the marketing team.</strong> The customers worth a call are the ones who spent the most and are least likely to come back. \u25b6\ufe0f Move the slider to choose how low a chance puts a customer on the list.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iXej",
+      "code_hash": "a133763b0579f9751a83990dcc11ceef",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='iXej-0' random-id='96c9f9a9-14a1-735b-2bc9-0ba91038b806'><marimo-slider data-initial-value='0.5' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eChance below&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='0.1' data-stop='0.9' data-step='0.05' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "EJmg",
+      "code_hash": "c8f44aa502f1a0121728171007d07b88",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>1647</strong> of 4317 customers have a chance below 0.50. In section 7, a model of this kind, trained on one quarter, was right for 67% of customers in the next.</span></span><marimo-ui-element object-id='EJmg-0' random-id='e3cf21e1-7c8a-d1e3-1f31-11d486b57254'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;CustomerID&#92;&quot;:12590,&#92;&quot;days_since_last&#92;&quot;:211,&#92;&quot;orders&#92;&quot;:2,&#92;&quot;spend&#92;&quot;:9861.38,&#92;&quot;chance&#92;&quot;:0.46},{&#92;&quot;CustomerID&#92;&quot;:12357,&#92;&quot;days_since_last&#92;&quot;:33,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:6207.67,&#92;&quot;chance&#92;&quot;:0.44},{&#92;&quot;CustomerID&#92;&quot;:12688,&#92;&quot;days_since_last&#92;&quot;:113,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:4873.81,&#92;&quot;chance&#92;&quot;:0.37},{&#92;&quot;CustomerID&#92;&quot;:12752,&#92;&quot;days_since_last&#92;&quot;:81,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:4366.78,&#92;&quot;chance&#92;&quot;:0.4},{&#92;&quot;CustomerID&#92;&quot;:18251,&#92;&quot;days_since_last&#92;&quot;:87,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:4314.72,&#92;&quot;chance&#92;&quot;:0.39},{&#92;&quot;CustomerID&#92;&quot;:12378,&#92;&quot;days_since_last&#92;&quot;:129,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:4008.62,&#92;&quot;chance&#92;&quot;:0.36},{&#92;&quot;CustomerID&#92;&quot;:15195,&#92;&quot;days_since_last&#92;&quot;:2,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:3861.0,&#92;&quot;chance&#92;&quot;:0.46},{&#92;&quot;CustomerID&#92;&quot;:13952,&#92;&quot;days_since_last&#92;&quot;:217,&#92;&quot;orders&#92;&quot;:2,&#92;&quot;spend&#92;&quot;:3246.09,&#92;&quot;chance&#92;&quot;:0.45},{&#92;&quot;CustomerID&#92;&quot;:13135,&#92;&quot;days_since_last&#92;&quot;:196,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:3096.0,&#92;&quot;chance&#92;&quot;:0.31},{&#92;&quot;CustomerID&#92;&quot;:14439,&#92;&quot;days_since_last&#92;&quot;:319,&#92;&quot;orders&#92;&quot;:1,&#92;&quot;spend&#92;&quot;:2661.24,&#92;&quot;chance&#92;&quot;:0.22}]&quot;' data-total-rows='10' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;CustomerID&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;days_since_last&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;orders&quot;,[&quot;integer&quot;,&quot;u32&quot;]],[&quot;spend&quot;,[&quot;number&quot;,&quot;f64&quot;]],[&quot;chance&quot;,[&quot;number&quot;,&quot;f64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UmEG",
+      "code_hash": "53808666ffac3dafaa9a9841251a877c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The sentence gives the test result. It is a good idea to show a number like it with every prediction, so that the person using your product knows how far to trust it.</span>\n<span class=\"paragraph\"><strong>The chances are probably too high.</strong> The model learned from September to November, when 56% of customers bought again before Christmas, and it predicts for December to March. In the data, about 750 customers bought in each of January and February 2011, against 1,266 to 1,665 a month from September to November. Tell the marketing team to trust the order of the list more than the exact chances.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vEBW",
+      "code_hash": "2909b3491e33063c3b32be54c8c10428",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"c-your-product\">\u270f\ufe0f C \u00b7 Your Product</h2>\n<ol>\n<li>In a markdown cell, name something your final project's product could predict, a number or a category, the rows it would learn from, and the features it would use. If no row in your data has its answer known in advance, write that down instead: this kind of model needs one.</li>\n<li>In a markdown cell, name the baseline you would compare it with, and explain how you would test it before showing a prediction to a user.</li>\n</ol>\n<span class=\"paragraph\"><strong>Going further.</strong> Add the model to your product: go through sections 4 to 7 on your own table, and show each prediction with its result on the test rows.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kLmu",
+      "code_hash": "2c2b7d577b3975da6e6c77d2ec73d704",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"9-traditional-machine-learning-and-deep-learning\">9. Traditional Machine Learning and Deep Learning</h1>\n<span class=\"paragraph\"><strong>Deep learning</strong> trains a <strong>neural network</strong>, a model made of many layers of simple calculations, on large amounts of raw data. The language model in notebook 9 is one.</span>\n<span class=\"paragraph\">The two are compared on the last slide of the topic deck <a href=\"https://oim7510.github.io/topics/data-science-and-ml/slides/#/7\" rel=\"noopener noreferrer\" target=\"_blank\">Data Science and Machine Learning</a>: the data each one needs, how many rows, who makes the features, how long training takes, and whether a prediction can be explained.</span>\n<span class=\"paragraph\"><strong>Which to use.</strong> For a number or a category predicted from a table, start with traditional machine learning. For text a person wrote, an image or sound, use a model someone already trained, such as the language model in notebook 9: you call it, and its makers did the training. A product can use both: a language model pulls the facts out of a sentence, and a fitted model predicts from them.</span>\n<span class=\"paragraph\"><strong>Going further.</strong> scikit-learn has a small neural network, <code>MLPClassifier</code>. Compute its validation accuracy on <code>more_features</code> and compare it with the logistic regression's.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IpqN",
+      "code_hash": "0289ab7dfa44432fda9389a2dc095670",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><blockquote>\n<span class=\"paragraph\"><strong>Advanced: the same model as a table of coefficients.</strong> scikit-learn is built for predicting. <strong>statsmodels</strong> is built for explaining: it fits the same logistic regression and reports each coefficient with its standard error and p-value, in the table you may know from R or a statistics course, and its formula is written the way R's <code>glm()</code> writes one. The cell fits the model on the training customers with every feature from section 6.</span>\n</blockquote></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dxZZ",
+      "code_hash": "055e3d220a75580d36fd51a547c4dff5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<table class=\"simpletable\">\n<caption>Logit Regression Results</caption>\n<tr>\n  <th>Dep. Variable:</th>     <td>bought_again</td>   <th>  No. Observations:  </th>   <td>  2707</td>  \n</tr>\n<tr>\n  <th>Model:</th>                 <td>Logit</td>      <th>  Df Residuals:      </th>   <td>  2701</td>  \n</tr>\n<tr>\n  <th>Method:</th>                 <td>MLE</td>       <th>  Df Model:          </th>   <td>     5</td>  \n</tr>\n<tr>\n  <th>Date:</th>            <td>Tue, 08 Dec 2026</td> <th>  Pseudo R-squ.:     </th>   <td>0.1634</td>  \n</tr>\n<tr>\n  <th>Time:</th>                <td>20:39:21</td>     <th>  Log-Likelihood:    </th>  <td> -1569.6</td> \n</tr>\n<tr>\n  <th>converged:</th>             <td>True</td>       <th>  LL-Null:           </th>  <td> -1876.1</td> \n</tr>\n<tr>\n  <th>Covariance Type:</th>     <td>nonrobust</td>    <th>  LLR p-value:       </th> <td>2.888e-130</td>\n</tr>\n</table>\n<table class=\"simpletable\">\n<tr>\n          <td></td>            <th>coef</th>     <th>std err</th>      <th>z</th>      <th>P>|z|</th>  <th>[0.025</th>    <th>0.975]</th>  \n</tr>\n<tr>\n  <th>Intercept</th>        <td>   -2.8063</td> <td>    0.413</td> <td>   -6.796</td> <td> 0.000</td> <td>   -3.616</td> <td>   -1.997</td>\n</tr>\n<tr>\n  <th>days_since_last</th>  <td>   -0.0027</td> <td>    0.002</td> <td>   -1.682</td> <td> 0.093</td> <td>   -0.006</td> <td>    0.000</td>\n</tr>\n<tr>\n  <th>log_orders</th>       <td>    0.9740</td> <td>    0.142</td> <td>    6.855</td> <td> 0.000</td> <td>    0.696</td> <td>    1.252</td>\n</tr>\n<tr>\n  <th>log_spend</th>        <td>    0.3789</td> <td>    0.061</td> <td>    6.171</td> <td> 0.000</td> <td>    0.259</td> <td>    0.499</td>\n</tr>\n<tr>\n  <th>days_as_customer</th> <td>   -0.0008</td> <td>    0.001</td> <td>   -0.512</td> <td> 0.609</td> <td>   -0.004</td> <td>    0.002</td>\n</tr>\n<tr>\n  <th>uk</th>               <td>    0.1369</td> <td>    0.151</td> <td>    0.905</td> <td> 0.366</td> <td>   -0.160</td> <td>    0.433</td>\n</tr>\n</table>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dlnW",
+      "code_hash": "40136a81ac5cd716f92222e25b2a5dce",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The column <code>P&gt;|z|</code> gives each coefficient's p-value. The p-value of <code>log_spend</code> is close to zero, so spending is related to buying again, and yet section 6 showed that adding it does not make the predictions better.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TTti",
+      "code_hash": "8312a8827a70a07c8bb893f4700c4002",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"this-weeks-work\">\ud83d\ude80 This Week's Work</h1>\n<ol>\n<li><strong>What is due is listed under <em>Before next session</em> in the post-class notes.</strong> I post them on the session page after each class, with the sections we reached, and the checkpoint on Canvas lists the same items.</li>\n<li><strong><a href=\"https://oim7510.github.io/assignments/final-project/\" rel=\"noopener noreferrer\" target=\"_blank\">The final project</a></strong>: the product is due Monday 12/14, and the walkthrough video is due Thursday 12/17. A model from this notebook is not required; add one only if your product has a number worth predicting.</li>\n<li><strong>Your personal website</strong>: add your product's link and a sentence about it to the Projects section of <code>&lt;your-github-username&gt;.github.io</code>, with your GitHub username in place of <code>&lt;your-github-username&gt;</code>, angle brackets included.</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RKFZ",
+      "code_hash": "2d6df7ffad039bf91d1a9506bc733b25",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Self-check:</strong></span>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can name the steps of a machine learning project, and which of them repeat as a cycle</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can write a data dictionary and state the cleaning decisions I made</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can explain what data leakage is, with an example</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can explain why a model that predicts the future is tested on a later period</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can compare a model with a baseline by its validation accuracy</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can tell from a model's results whether it is overfitting</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can explain why the test rows are used once, at the end</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> I can explain when to use traditional machine learning and when a model someone already trained</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
