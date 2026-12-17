@@ -183,6 +183,71 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ##1
+
+
+    With LETTERS_LOOKED_AT = 1, the model only knows which letter tends to follow a single letter, like what follows w. That is very little context, so it strings together locally-plausible letters that rarely add up to a whole real name.
+
+    With LETTERS_LOOKED_AT = 3, the model knows which letter tends to follow the last 3 letters. Three letters often narrows things down to just one or two real town names that start that way, so the model ends up reproducing chunks of real names it has seen, not just plausible letters.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 2
+
+    At temperature 0.3 the names are short and plain, close to common English letter patterns: *m, wan, bon, burton*. The model sticks to whichever next letter was most common, so it rarely strays and often stops early.
+
+    At temperature 2.0 the names run long and use unlikely letter pairs that do not sound like English: *gashfinachestin, nblepexfonen*. The model gives rare letters much more of a chance, so it keeps picking unusual choices and rarely picks the letter that ends a name.
+
+    Lower temperature narrows the choice toward what is common; higher temperature spreads the choice toward what is rare.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 3
+
+    Of the names that are not real towns, *wobury* sounds the most like a Massachusetts town — it is one letter away from *Woburn*, a real town near Boston.
+
+    The model cannot tell the two apart: it only knows which letters tend to follow which other letters, so any name that follows the same letter patterns looks equally plausible to it. To tell *wobury* is not real, a person would need outside knowledge the model does not use here — an actual list of the 351 town names, or personal familiarity with Massachusetts geography. Sounding right and being right are different things, and only a check against real data (or a local's knowledge) tells them apart.
+    """)
+    return
+
+
+@app.cell
+def _(count_next_letters, random):
+    coffee_drinks = [
+        "latte", "cappuccino", "americano", "espresso", "macchiato",
+        "mocha", "cortado", "frappuccino", "cold brew", "chai latte",
+        "flat white", "affogato", "irish coffee", "turkish coffee",
+        "drip coffee", "nitro cold brew", "caramel macchiato",
+    ]
+
+    _generator = random.Random(7)
+    _drink_counts = count_next_letters(coffee_drinks, 2)
+    made_drinks = [
+        make_town_name(_drink_counts, 2, 1.0, _generator) for _ in range(12)
+    ]
+    made_drinks
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Going further.** With a list this short (17 drinks), many names come back as exact copies of real drinks — *americano*, *coffee*, *frappuccino*, *cortado* — because the model has seen almost every short letter combination already. The invented ones, like *turkish coffogatte* and *mochiat whiato*, are blends of two real names stitched together at the point where their letters overlap (*turkish coffee* + *affogato*; *mocha* + *chai latte* + *flat white*). The model has no idea what a coffee drink is; it is doing exactly what it did with town names, just on a smaller, shorter list.
+    """)
+    return
+
+
 @app.cell
 def _(count_next_letters, random, town_names):
     LETTERS_LOOKED_AT = 3
@@ -298,6 +363,163 @@ def _(mo):
     return
 
 
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## B · 1
+
+    What it printed:
+
+    ```
+    num docs: 351
+    vocab size: 27
+    num params: 4192
+    step 1000 / 1000 | loss 2.9837
+    --- inference (new, hallucinated names) ---
+    sample  1: eadsston
+    sample  2: share
+    sample  3: sewnbor
+    sample  4: bongham
+    sample  5: angham
+    sample  6: ninmer
+    sample  7: rolle
+    sample  8: neston
+    sample  9: hamar
+    sample 10: coumen
+    sample 11: bratham
+    sample 12: arin
+    sample 13: pammar
+    sample 14: wentham
+    sample 15: wanlind
+    sample 16: nallest
+    sample 17: oropon
+    sample 18: marngham
+    sample 19: wayngling
+    sample 20: lesthiad
+    ```
+
+    `num docs: 351` confirms it trained on the 351 town names, not a default list. The loss ends at 2.98 by step 1000, consistent with starting near 3.1 and falling over the run, moving up and down along the way because each step trains on a single name rather than an average over many. The made-up names include *bongham*, *neston*, *bratham* and *wentham*, matching the check.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## B · 2
+
+    A pattern nobody told it about: many of the made-up names end the same way real Massachusetts town names often do — in *-ham* (*bongham, wentham, bratham, angham, marngham*) or *-ston/-neston* (*eadsston, sewnbor* [close], *neston, nallest*). Nobody told the model that New England town names often end in *-ham* (as in Wrentham, Dedham, Chatham) or *-ton* (as in Weston, Boston, Milton). It noticed this purely by counting which letters tend to appear at the end of a name, after seeing it happen often enough in the 351 real names.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## B · 3
+
+    Original run (temperature 0.5, 1000 steps, loss 2.98): *bongham, wentham, bratham, neston...* — plausible-looking names, several ending in recognizable patterns like *-ham* and *-ston*.
+
+    New run (temperature 1.0 and num_steps 200, loss 2.65): *chasong, nlndter, furbifld, eorivlam, darorm, martouert... wor, sen, " amahs "*. These are far more scrambled: odd letter clusters that rarely form anything word-like, a few bare fragments only a few letters long, and one sample with stray spaces.
+
+    Since both settings changed together, each contributes a piece:
+
+    - **Temperature 0.5 → 1.0** gives rarer letter combinations more of a chance to be picked (as Section 1 showed directly: higher temperature spreads the choice toward the rare instead of the common). On its own this tends to make names longer and stranger.
+    - **num_steps 1000 → 200** means the network trained for a fifth as long, so it had far less chance to learn which letters tend to follow which others. With less training the model's sense of what looks like a real name is weaker, so outputs look more like random fragments than full, plausible words.
+
+    Together, the names went from mostly town-like to mostly scrambled, with a higher loss meaning the model remained more "surprised" by real next letters, even after training.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## Going further · the `gpt` function line by line
+
+    This function takes one token, its position in the name, and the model's memory of earlier positions, and returns 27 scores — one per possible next letter. It is a **function**: a block of code with a name, built to be called repeatedly, something you have not written yourself yet, but can still read.
+
+    **Looking up the token's "signature":**
+    ```python
+    tok_emb = state_dict['wte'][token_id]
+    pos_emb = state_dict['wpe'][pos_id]
+    ```
+    `state_dict` is a **dictionary**: a collection of named tables, here storing the model's learned numbers. `state_dict['wte']` is one such table, a list of lists, one row per possible letter. `[token_id]` then picks out that letter's row: a list of 16 numbers the model has learned for it. The second line does the same for the position, so the model also knows *where* in the name it is.
+
+    ```python
+    x = [t + p for t, p in zip(tok_emb, pos_emb)]
+    ```
+    This is a **list comprehension** (a compact way to build a list with a for loop inside it, which you have not met) combined with **zip**, which pairs up matching numbers from the two lists. Together, this line adds the token's row and the position's row together, number by number, mixing "what letter is this" with "where is it".
+
+    ```python
+    x = rmsnorm(x)
+    ```
+    Calls a helper function that rescales the 16 numbers so they stay a sensible, stable size as they flow through the network.
+
+    **Inside each layer** (`for li in range(n_layer):` — a plain for loop, which you have met):
+
+    ```python
+    x_residual = x
+    ```
+    Saves a copy of `x` before changing it. This is a **residual connection**: the original is added back in later, which keeps the math well-behaved as more layers are stacked. You have not met this idea, but the line itself is just "remember this value under another name."
+
+    ```python
+    q = linear(x, state_dict[f'layer{li}.attn_wq'])
+    k = linear(x, state_dict[f'layer{li}.attn_wk'])
+    v = linear(x, state_dict[f'layer{li}.attn_wv'])
+    ```
+    `linear` multiplies `x` by a table of learned numbers (a **matrix-vector multiply**, not met) to produce three new lists: a **query** (what this position is looking for), a **key** (what this position offers to others), and a **value** (the information it would share if picked). The names come from the Attention mechanism in a GPT.
+
+    ```python
+    keys[li].append(k)
+    values[li].append(v)
+    ```
+    `keys` and `values` are lists of lists, one inner list per layer; `.append` adds this position's key and value to the end, so that later positions can look back at them. This is the model's memory of everything processed so far in this name.
+
+    **The attention head loop** (`for h in range(n_head):`) repeats 4 times, since the 16 numbers are split into 4 groups of 4 (`head_dim`):
+
+    ```python
+    q_h = q[hs:hs+head_dim]
+    k_h = [ki[hs:hs+head_dim] for ki in keys[li]]
+    v_h = [vi[hs:hs+head_dim] for vi in values[li]]
+    ```
+    `q[hs:hs+head_dim]` is a **slice**: an extension of the indexing you know, picking out a small chunk of the list instead of one number. The second and third lines slice out the same chunk from every stored key and value so far (another list comprehension).
+
+    ```python
+    attn_logits = [sum(q_h[j] * k_h[t][j] for j in range(head_dim)) / head_dim**0.5 for t in range(len(k_h))]
+    ```
+    For every earlier position `t`, this multiplies the current query against that position's key, number by number, and adds the products up (a **dot product**) — this is a running total, which you have met, just written compactly. It measures how relevant position `t` is to what the current position is "looking for". Dividing by `head_dim**0.5` just keeps the numbers a reasonable size.
+
+    ```python
+    attn_weights = softmax(attn_logits)
+    ```
+    Turns those relevance scores into probabilities that add up to 1, so the model can treat them as "how much attention to pay to each earlier letter".
+
+    ```python
+    head_out = [sum(attn_weights[t] * v_h[t][j] for t in range(len(v_h))) for j in range(head_dim)]
+    x_attn.extend(head_out)
+    ```
+    For each number position, blend together the earlier positions' values, weighted by how much attention each one got. `.extend` adds all of `head_out`'s numbers onto the end of `x_attn`, as opposed to `.append`, which would add the whole list as one item.
+
+    ```python
+    x = linear(x_attn, state_dict[f'layer{li}.attn_wo'])
+    x = [a + b for a, b in zip(x, x_residual)]
+    ```
+    One more matrix multiply combines the output of all 4 heads, and then the saved `x_residual` is added back in, number by number.
+
+    **The MLP block** repeats the same residual pattern: save `x`, rescale it, multiply by a table of learned numbers to expand it to 64 numbers, zero out any negative ones (`.relu()`, short for "rectified linear unit" — keep positive numbers, replace negative ones with 0), multiply by another table to shrink back to 16 numbers, then add the earlier residual back. This is where the model does most of its "thinking" about one position on its own, separate from looking at earlier ones.
+
+    ```python
+    logits = linear(x, state_dict['lm_head'])
+    return logits
+    ```
+    One last matrix multiply turns the final 16 numbers into 27 scores, one per possible next letter (26 letters plus the BOS end-of-name marker). `return` sends these scores back to whoever called the function.
+
+    **In short:** each position first mixes in attention (looking back at earlier letters and borrowing relevant information from them), then runs that result through its own local calculation (the MLP), and finally everything gets turned into 27 scores for what letter is likely to come next. Section 1's letter-counting did something similar by counting; this function does it with learned numbers and matrix multiplication instead, which is why it can generalize to patterns it never saw exactly.
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -366,7 +588,7 @@ def _():
     def text_of(model_reply):
         return "".join(block.text for block in model_reply.content if block.type == "text")
 
-    SENTENCE = "Two children, a house around 800,000 dollars, close to Boston."
+    SENTENCE = "We want a quiet house with a big yard, somewhere with good schools, for about 500,000."
     return SENTENCE, text_of
 
 
@@ -410,9 +632,10 @@ def _(mo):
 @app.cell
 def _(MODEL, client, county_names, json, text_of):
     INSTRUCTIONS = (
-        "Read what a home buyer wrote. Reply with JSON only, with two keys: "
-        '"price", the price of the house in dollars as a number, and '
-        '"county", one of these Massachusetts counties: ' + ", ".join(county_names) + "."
+        "Read what a home buyer wrote. Reply with JSON only, with three keys: "
+        '"price", the price of the house in dollars as a number, '
+        '"county", one of these Massachusetts counties: ' + ", ".join(county_names) + ", and "
+        '"bedrooms", the number of bedrooms wanted, as a whole number.'
     )
 
     def read_json(text):
@@ -479,11 +702,16 @@ def _(county_names):
             problems.append(f"the price is outside 50,000 to 20,000,000: {asked_price}")
         if values.get("county") not in county_names:
             problems.append(f"not a county in the database: {values.get('county')!r}")
+        asked_bedrooms = values.get("bedrooms")
+        if not isinstance(asked_bedrooms, int) or isinstance(asked_bedrooms, bool):
+            problems.append(f"the bedrooms is not a whole number: {asked_bedrooms!r}")
+        elif not 1 <= asked_bedrooms <= 10:
+            problems.append(f"the bedrooms is outside 1 to 10: {asked_bedrooms}")
         return problems
 
     [
-        check_values({"price": 800_000, "county": "Norfolk"}),
-        check_values({"price": "about 800k", "county": "Boston"}),
+        check_values({"price": 800_000, "county": "Norfolk", "bedrooms": 3}),
+        check_values({"price": "about 800k", "county": "Boston", "bedrooms": "a few"}),
     ]
     return (check_values,)
 
@@ -639,7 +867,7 @@ def _(mo):
 
 @app.cell
 def _(MODEL, PRIORITIES, client, text_of, towns_by_priority):
-    PRIORITY_SENTENCE = "We just want the smallest property tax bill we can find."
+    PRIORITY_SENTENCE = "It is important to us that the commuter rail stops nearby."
 
     def choose_priority(sentence):
         model_reply = client.messages.create(
@@ -703,7 +931,7 @@ def _(MODEL, client, norfolk_facts, numbers_not_given, text_of):
             thinking={"type": "disabled"},
             system=(
                 "Explain these facts to a home buyer in two sentences. "
-                "Use only the numbers given, and compute no new ones."
+                "Use only the numbers given."
             ),
             messages=[{"role": "user", "content": facts}],
         )
@@ -729,6 +957,66 @@ def _(mo):
     5. In `explain_result`, delete *and compute no new ones*, and run it again. Does `numbers_not_given` list anything now?
 
     **Going further.** Ask your agent to add a third value, the number of bedrooms, to the JSON and to `check_values`.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## C · 2
+
+    Sentence with no town and no county: *"We want a quiet house with a big yard, somewhere with good schools, for about 500,000."*
+
+    The model did not respond the same way twice. In one call it returned `{"price": 500000, "county": null}` — it correctly admitted it had nothing to go on for county. In another call to the exact same sentence, it guessed a specific county anyway (the towns returned were all in Middlesex: Cambridge, Medford, Burlington, Woburn, Newton...), inventing a location nobody mentioned, probably because "good schools" statistically correlates with certain places in whatever text the model was trained on.
+
+    This is the same non-determinism Section 3 already showed with the Boston sentence: the model samples its answer, so the same input can come back different ways. Here it is worse, because one of those ways is quietly making something up instead of admitting it does not know.
+
+    **What the product should do:** never pass a guessed or missing county straight into the query. `check_values` already requires `county` to be one of the 14 real county names, so a `null` is correctly caught and rejected — good. But a confidently *invented* county (like the Middlesex guess) is a real county name, so it currently passes the check silently, even though nothing in the sentence supports it. A safer product would ask the model to explicitly say when the sentence does not mention a place, rather than guessing one, and then show the buyer a message like "Please tell us what area you're interested in" instead of returning a table as if the location were known.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## C · 3
+
+    Changing one word in `INSTRUCTIONS` — the key name `"county"` to `"town"` — while leaving the rest of the sentence ("one of these Massachusetts counties: ...") unchanged, confused the model in a specific way. It still picked a real county name (*Middlesex*), but now filed it under the key `"town"` instead of `"county"`:
+
+    ```
+    {"price": 500000, "town": "Middlesex"}
+    ```
+
+    **Did `check_values` catch it?** Yes, but not quite for the expected reason. `check_values` looks specifically for `values.get("county")`. Since the dictionary no longer has a `"county"` key at all, that lookup returns `None`, which is not a real county name, so the check correctly reports `"not a county in the database: None"`. `find_towns` then showed the safe message instead of running a query with a missing value.
+
+    This was caught more by luck of the exact wording than by design: the check happens to look for the literal key name `"county"`, so any mismatch between what the instructions produce and what the code expects gets flagged as "missing", even though the model actually supplied a valid county, just under the wrong name. If `check_values` or `find_towns` had instead been written to read `values.get("town")` too, this bug could have slipped through silently. The lesson: a prompt and the code reading its output must agree on key names exactly, and exercises like this are how you catch it when they do not.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## C · 4
+
+    My sentence: *"We want to live somewhere people tend to earn a lot, even if it costs more."* I predicted `highest income` before running it, and the model agreed, correctly matching the label, and `towns_by_priority` sorted Norfolk's towns by income per person (Dover, Wellesley, Cohasset, Needham, Westwood at the top).
+
+    A sentence that fits no label: *"It is important to us that the commuter rail stops nearby."* This is about transportation, which none of the three labels (`lowest tax`, `cheapest homes`, `highest income`) cover. `choose_priority` returned `None`, and the code correctly showed *"No label matched. Ask the buyer again."* — the model did not force the sentence into one of the three labels it was given.
+
+    **How I would let it say that nothing fits:** right now the model has no official way to say "none of these apply" — it either picks one of the three labels, or it says something else entirely (like a sentence of its own), which `choose_priority` then treats the same as a wrong answer by returning `None`. A clearer design would add a fourth option explicitly, such as `"none of these"`, to the list of labels in the system instructions, so the model has a real choice to say "I don't have a match" instead of being silently rejected by the code afterward. Then `choose_priority` could tell these two cases apart: the model saying "none of these" on purpose (a true negative) versus the model replying with gibberish or a label that does not exist (an actual error), and the product could word its follow-up question differently in each case — for the first, "We don't sort by that yet, would you like one of these instead?"; for the second, a generic "please rephrase."
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## C · 5
+
+    After deleting *"and compute no new ones"* from `explain_result`'s instructions — leaving only *"Use only the numbers given"* — `numbers_not_given` still returned an empty list on this run. The explanation stayed faithful to the facts: *"In Norfolk County, among 28 towns compared, a $800,000 house would owe the lowest tax in Canton at $7,800 and the highest in Sharon at $13,720."* Every number there (28, 800,000, 7,800, 13,720) was already in `norfolk_facts`.
+
+    This does not mean the instruction change had no effect, only that this particular model, on this particular run, did not happen to invent a number without it. The phrase *"compute no new ones"* was a second, more specific guardrail on top of *"use only the numbers given"* — it explicitly blocks an easy failure mode, like the model adding up two given numbers or computing a difference and stating that new total as if it were one of the facts. Removing it makes the instruction weaker on paper, even if this one run still came out clean. A model answering by probability, as Section 1 showed, can behave differently on another call to the exact same prompt, so one clean run is not proof the guardrail was unnecessary — `numbers_not_given` exists precisely so a product keeps checking every time, rather than trusting instructions alone.
     """)
     return
 

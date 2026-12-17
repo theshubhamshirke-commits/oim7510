@@ -176,6 +176,71 @@
     },
     {
       "id": "nWHF",
+      "code_hash": "febc8e688768269137dcc530f34d6510",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1\">1</h2>\n<span class=\"paragraph\">With LETTERS_LOOKED_AT = 1, the model only knows which letter tends to follow a single letter, like what follows w. That is very little context, so it strings together locally-plausible letters that rarely add up to a whole real name.</span>\n<span class=\"paragraph\">With LETTERS_LOOKED_AT = 3, the model knows which letter tends to follow the last 3 letters. Three letters often narrows things down to just one or two real town names that start that way, so the model ends up reproducing chunks of real names it has seen, not just plausible letters.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "abcb97f2727c3fe3e7fb1cbb82e2b712",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2\">2</h2>\n<span class=\"paragraph\">At temperature 0.3 the names are short and plain, close to common English letter patterns: <em>m, wan, bon, burton</em>. The model sticks to whichever next letter was most common, so it rarely strays and often stops early.</span>\n<span class=\"paragraph\">At temperature 2.0 the names run long and use unlikely letter pairs that do not sound like English: <em>gashfinachestin, nblepexfonen</em>. The model gives rare letters much more of a chance, so it keeps picking unusual choices and rarely picks the letter that ends a name.</span>\n<span class=\"paragraph\">Lower temperature narrows the choice toward what is common; higher temperature spreads the choice toward what is rare.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "1338597f2e0cfde1c898748371e78806",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3\">3</h2>\n<span class=\"paragraph\">Of the names that are not real towns, <em>wobury</em> sounds the most like a Massachusetts town \u2014 it is one letter away from <em>Woburn</em>, a real town near Boston.</span>\n<span class=\"paragraph\">The model cannot tell the two apart: it only knows which letters tend to follow which other letters, so any name that follows the same letter patterns looks equally plausible to it. To tell <em>wobury</em> is not real, a person would need outside knowledge the model does not use here \u2014 an actual list of the 351 town names, or personal familiarity with Massachusetts geography. Sounding right and being right are different things, and only a check against real data (or a local's knowledge) tells them apart.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "d54293fcc27bc5ef1cef4f2990c7329a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"cano\", \"americano\", \"coffee\", \"turkish coffogatte\", \"coffee\", \"frappuccino\", \"turkish cortado\", \"affee\", \"cortado\", \"mochiat whiato\", \"cano\", \"nitro coffee\"]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "3e2ddbf2a6d2c146614cb249e8313188",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Going further.</strong> With a list this short (17 drinks), many names come back as exact copies of real drinks \u2014 <em>americano</em>, <em>coffee</em>, <em>frappuccino</em>, <em>cortado</em> \u2014 because the model has seen almost every short letter combination already. The invented ones, like <em>turkish coffogatte</em> and <em>mochiat whiato</em>, are blends of two real names stitched together at the point where their letters overlap (<em>turkish coffee</em> + <em>affogato</em>; <em>mocha</em> + <em>chai latte</em> + <em>flat white</em>). The model has no idea what a coffee drink is; it is doing exactly what it did with town names, just on a smaller, shorter list.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
       "code_hash": "dd5ea7f55cfd1903a2e32e48e5ac6442",
       "outputs": [
         {
@@ -188,7 +253,7 @@
       "console": []
     },
     {
-      "id": "iLit",
+      "id": "Vxnm",
       "code_hash": "a25f8100f433ea96a4206a8e1f6c3edf",
       "outputs": [
         {
@@ -201,20 +266,20 @@
       "console": []
     },
     {
-      "id": "ZHCJ",
+      "id": "DnEU",
       "code_hash": "ea25a53bebf03bace0f7f3aa39caf0c7",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='ZHCJ-0' random-id='391697f1-ea10-3dda-f9d3-0f42117845ad'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;letters looked at&#92;&quot;:1,&#92;&quot;possible contexts&#92;&quot;:27,&#92;&quot;seen in the names&#92;&quot;:27,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;4%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;0%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:2,&#92;&quot;possible contexts&#92;&quot;:729,&#92;&quot;seen in the names&#92;&quot;:362,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;33%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;4%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:3,&#92;&quot;possible contexts&#92;&quot;:19683,&#92;&quot;seen in the names&#92;&quot;:1104,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;74%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;32%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:4,&#92;&quot;possible contexts&#92;&quot;:531441,&#92;&quot;seen in the names&#92;&quot;:1555,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;87%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;76%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:5,&#92;&quot;possible contexts&#92;&quot;:14348907,&#92;&quot;seen in the names&#92;&quot;:1786,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;90%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;93%&#92;&quot;}]&quot;' data-total-rows='5' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;letters looked at&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;possible contexts&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;seen in the names&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;only one next letter&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;copies of a real town&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='DnEU-0' random-id='b1ba295e-47d9-7835-f510-ba303e732b12'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;letters looked at&#92;&quot;:1,&#92;&quot;possible contexts&#92;&quot;:27,&#92;&quot;seen in the names&#92;&quot;:27,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;4%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;0%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:2,&#92;&quot;possible contexts&#92;&quot;:729,&#92;&quot;seen in the names&#92;&quot;:362,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;33%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;4%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:3,&#92;&quot;possible contexts&#92;&quot;:19683,&#92;&quot;seen in the names&#92;&quot;:1104,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;74%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;32%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:4,&#92;&quot;possible contexts&#92;&quot;:531441,&#92;&quot;seen in the names&#92;&quot;:1555,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;87%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;76%&#92;&quot;},{&#92;&quot;letters looked at&#92;&quot;:5,&#92;&quot;possible contexts&#92;&quot;:14348907,&#92;&quot;seen in the names&#92;&quot;:1786,&#92;&quot;only one next letter&#92;&quot;:&#92;&quot;90%&#92;&quot;,&#92;&quot;copies of a real town&#92;&quot;:&#92;&quot;93%&#92;&quot;}]&quot;' data-total-rows='5' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;letters looked at&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;possible contexts&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;seen in the names&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;only one next letter&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;copies of a real town&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ROlb",
+      "id": "ulZA",
       "code_hash": "bad52e22ecbd3c9d086b9a99ed44ace5",
       "outputs": [
         {
@@ -227,7 +292,7 @@
       "console": []
     },
     {
-      "id": "qnkX",
+      "id": "ecfG",
       "code_hash": "87536f964d05c34158260f64c4135fb2",
       "outputs": [
         {
@@ -240,33 +305,33 @@
       "console": []
     },
     {
-      "id": "TqIu",
+      "id": "Pvdt",
       "code_hash": "5df003263ef7fd2f68786eb3b732817a",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='TqIu-0' random-id='18fffddb-1a61-a84b-9a55-c7a1b9eeb8ed'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSave input.txt and scripts/microgpt.py&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='Pvdt-0' random-id='4711bb81-dcc6-67f7-a889-20575ec6b1fa'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSave input.txt and scripts/microgpt.py&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "Vxnm",
+      "id": "ZBYS",
       "code_hash": "16dc914395fa37e73ef6951c87bea00d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>&#x27;Saved input.txt and scripts/microgpt.py&#x27;</pre>"
+            "text/html": "<pre class='text-xs'>&#x27;Click the button to save input.txt and scripts/microgpt.py.&#x27;</pre>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "DnEU",
+      "id": "aLJB",
       "code_hash": "cdeda96f435a8d3632820d3c42bda152",
       "outputs": [
         {
@@ -279,7 +344,59 @@
       "console": []
     },
     {
-      "id": "ulZA",
+      "id": "Fkhy",
+      "code_hash": "6087060194a686536df9da5182aed3a8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"b-1\">B \u00b7 1</h2>\n<span class=\"paragraph\">What it printed:</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>num docs: 351\nvocab size: 27\nnum params: 4192\nstep 1000 / 1000 | loss 2.9837\n--- inference (new, hallucinated names) ---\nsample  1: eadsston\nsample  2: share\nsample  3: sewnbor\nsample  4: bongham\nsample  5: angham\nsample  6: ninmer\nsample  7: rolle\nsample  8: neston\nsample  9: hamar\nsample 10: coumen\nsample 11: bratham\nsample 12: arin\nsample 13: pammar\nsample 14: wentham\nsample 15: wanlind\nsample 16: nallest\nsample 17: oropon\nsample 18: marngham\nsample 19: wayngling\nsample 20: lesthiad\n</code></pre></div>\n<span class=\"paragraph\"><code>num docs: 351</code> confirms it trained on the 351 town names, not a default list. The loss ends at 2.98 by step 1000, consistent with starting near 3.1 and falling over the run, moving up and down along the way because each step trains on a single name rather than an average over many. The made-up names include <em>bongham</em>, <em>neston</em>, <em>bratham</em> and <em>wentham</em>, matching the check.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nClO",
+      "code_hash": "7aa3e8bbd73d831466914c86bb514b10",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"b-2\">B \u00b7 2</h2>\n<span class=\"paragraph\">A pattern nobody told it about: many of the made-up names end the same way real Massachusetts town names often do \u2014 in <em>-ham</em> (<em>bongham, wentham, bratham, angham, marngham</em>) or <em>-ston/-neston</em> (<em>eadsston, sewnbor</em> [close], <em>neston, nallest</em>). Nobody told the model that New England town names often end in <em>-ham</em> (as in Wrentham, Dedham, Chatham) or <em>-ton</em> (as in Weston, Boston, Milton). It noticed this purely by counting which letters tend to appear at the end of a name, after seeing it happen often enough in the 351 real names.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GYyF",
+      "code_hash": "a7e698d8e32b7c9a8369e9a0643c6290",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"b-3\">B \u00b7 3</h2>\n<span class=\"paragraph\">Original run (temperature 0.5, 1000 steps, loss 2.98): <em>bongham, wentham, bratham, neston...</em> \u2014 plausible-looking names, several ending in recognizable patterns like <em>-ham</em> and <em>-ston</em>.</span>\n<span class=\"paragraph\">New run (temperature 1.0 and num_steps 200, loss 2.65): <em>chasong, nlndter, furbifld, eorivlam, darorm, martouert... wor, sen, \" amahs \"</em>. These are far more scrambled: odd letter clusters that rarely form anything word-like, a few bare fragments only a few letters long, and one sample with stray spaces.</span>\n<span class=\"paragraph\">Since both settings changed together, each contributes a piece:</span>\n<ul>\n<li><strong>Temperature 0.5 \u2192 1.0</strong> gives rarer letter combinations more of a chance to be picked (as Section 1 showed directly: higher temperature spreads the choice toward the rare instead of the common). On its own this tends to make names longer and stranger.</li>\n<li><strong>num_steps 1000 \u2192 200</strong> means the network trained for a fifth as long, so it had far less chance to learn which letters tend to follow which others. With less training the model's sense of what looks like a real name is weaker, so outputs look more like random fragments than full, plausible words.</li>\n</ul>\n<span class=\"paragraph\">Together, the names went from mostly town-like to mostly scrambled, with a higher loss meaning the model remained more \"surprised\" by real next letters, even after training.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "uRBX",
+      "code_hash": "217854fc5d1ef01b37bad94ae772253d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"going-further-the-gpt-function-line-by-line\">Going further \u00b7 the <code>gpt</code> function line by line</h2>\n<span class=\"paragraph\">This function takes one token, its position in the name, and the model's memory of earlier positions, and returns 27 scores \u2014 one per possible next letter. It is a <strong>function</strong>: a block of code with a name, built to be called repeatedly, something you have not written yourself yet, but can still read.</span>\n<span class=\"paragraph\"><strong>Looking up the token's \"signature\":</strong>\n<div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">tok_emb</span> <span class=\"o\">=</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"s1\">'wte'</span><span class=\"p\">][</span><span class=\"n\">token_id</span><span class=\"p\">]</span>\n<span class=\"n\">pos_emb</span> <span class=\"o\">=</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"s1\">'wpe'</span><span class=\"p\">][</span><span class=\"n\">pos_id</span><span class=\"p\">]</span>\n</code></pre></div>\n<code>state_dict</code> is a <strong>dictionary</strong>: a collection of named tables, here storing the model's learned numbers. <code>state_dict['wte']</code> is one such table, a list of lists, one row per possible letter. <code>[token_id]</code> then picks out that letter's row: a list of 16 numbers the model has learned for it. The second line does the same for the position, so the model also knows <em>where</em> in the name it is.</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"n\">t</span> <span class=\"o\">+</span> <span class=\"n\">p</span> <span class=\"k\">for</span> <span class=\"n\">t</span><span class=\"p\">,</span> <span class=\"n\">p</span> <span class=\"ow\">in</span> <span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">tok_emb</span><span class=\"p\">,</span> <span class=\"n\">pos_emb</span><span class=\"p\">)]</span>\n</code></pre></div>\nThis is a <strong>list comprehension</strong> (a compact way to build a list with a for loop inside it, which you have not met) combined with <strong>zip</strong>, which pairs up matching numbers from the two lists. Together, this line adds the token's row and the position's row together, number by number, mixing \"what letter is this\" with \"where is it\".</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"n\">rmsnorm</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">)</span>\n</code></pre></div>\nCalls a helper function that rescales the 16 numbers so they stay a sensible, stable size as they flow through the network.</span>\n<span class=\"paragraph\"><strong>Inside each layer</strong> (<code>for li in range(n_layer):</code> \u2014 a plain for loop, which you have met):</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">x_residual</span> <span class=\"o\">=</span> <span class=\"n\">x</span>\n</code></pre></div>\nSaves a copy of <code>x</code> before changing it. This is a <strong>residual connection</strong>: the original is added back in later, which keeps the math well-behaved as more layers are stacked. You have not met this idea, but the line itself is just \"remember this value under another name.\"</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">q</span> <span class=\"o\">=</span> <span class=\"n\">linear</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"sa\">f</span><span class=\"s1\">'layer</span><span class=\"si\">{</span><span class=\"n\">li</span><span class=\"si\">}</span><span class=\"s1\">.attn_wq'</span><span class=\"p\">])</span>\n<span class=\"n\">k</span> <span class=\"o\">=</span> <span class=\"n\">linear</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"sa\">f</span><span class=\"s1\">'layer</span><span class=\"si\">{</span><span class=\"n\">li</span><span class=\"si\">}</span><span class=\"s1\">.attn_wk'</span><span class=\"p\">])</span>\n<span class=\"n\">v</span> <span class=\"o\">=</span> <span class=\"n\">linear</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"sa\">f</span><span class=\"s1\">'layer</span><span class=\"si\">{</span><span class=\"n\">li</span><span class=\"si\">}</span><span class=\"s1\">.attn_wv'</span><span class=\"p\">])</span>\n</code></pre></div>\n<code>linear</code> multiplies <code>x</code> by a table of learned numbers (a <strong>matrix-vector multiply</strong>, not met) to produce three new lists: a <strong>query</strong> (what this position is looking for), a <strong>key</strong> (what this position offers to others), and a <strong>value</strong> (the information it would share if picked). The names come from the Attention mechanism in a GPT.</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">keys</span><span class=\"p\">[</span><span class=\"n\">li</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">k</span><span class=\"p\">)</span>\n<span class=\"n\">values</span><span class=\"p\">[</span><span class=\"n\">li</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">v</span><span class=\"p\">)</span>\n</code></pre></div>\n<code>keys</code> and <code>values</code> are lists of lists, one inner list per layer; <code>.append</code> adds this position's key and value to the end, so that later positions can look back at them. This is the model's memory of everything processed so far in this name.</span>\n<span class=\"paragraph\"><strong>The attention head loop</strong> (<code>for h in range(n_head):</code>) repeats 4 times, since the 16 numbers are split into 4 groups of 4 (<code>head_dim</code>):</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">q_h</span> <span class=\"o\">=</span> <span class=\"n\">q</span><span class=\"p\">[</span><span class=\"n\">hs</span><span class=\"p\">:</span><span class=\"n\">hs</span><span class=\"o\">+</span><span class=\"n\">head_dim</span><span class=\"p\">]</span>\n<span class=\"n\">k_h</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"n\">ki</span><span class=\"p\">[</span><span class=\"n\">hs</span><span class=\"p\">:</span><span class=\"n\">hs</span><span class=\"o\">+</span><span class=\"n\">head_dim</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">ki</span> <span class=\"ow\">in</span> <span class=\"n\">keys</span><span class=\"p\">[</span><span class=\"n\">li</span><span class=\"p\">]]</span>\n<span class=\"n\">v_h</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"n\">vi</span><span class=\"p\">[</span><span class=\"n\">hs</span><span class=\"p\">:</span><span class=\"n\">hs</span><span class=\"o\">+</span><span class=\"n\">head_dim</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">vi</span> <span class=\"ow\">in</span> <span class=\"n\">values</span><span class=\"p\">[</span><span class=\"n\">li</span><span class=\"p\">]]</span>\n</code></pre></div>\n<code>q[hs:hs+head_dim]</code> is a <strong>slice</strong>: an extension of the indexing you know, picking out a small chunk of the list instead of one number. The second and third lines slice out the same chunk from every stored key and value so far (another list comprehension).</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">attn_logits</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"nb\">sum</span><span class=\"p\">(</span><span class=\"n\">q_h</span><span class=\"p\">[</span><span class=\"n\">j</span><span class=\"p\">]</span> <span class=\"o\">*</span> <span class=\"n\">k_h</span><span class=\"p\">[</span><span class=\"n\">t</span><span class=\"p\">][</span><span class=\"n\">j</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">j</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"n\">head_dim</span><span class=\"p\">))</span> <span class=\"o\">/</span> <span class=\"n\">head_dim</span><span class=\"o\">**</span><span class=\"mf\">0.5</span> <span class=\"k\">for</span> <span class=\"n\">t</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">k_h</span><span class=\"p\">))]</span>\n</code></pre></div>\nFor every earlier position <code>t</code>, this multiplies the current query against that position's key, number by number, and adds the products up (a <strong>dot product</strong>) \u2014 this is a running total, which you have met, just written compactly. It measures how relevant position <code>t</code> is to what the current position is \"looking for\". Dividing by <code>head_dim**0.5</code> just keeps the numbers a reasonable size.</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">attn_weights</span> <span class=\"o\">=</span> <span class=\"n\">softmax</span><span class=\"p\">(</span><span class=\"n\">attn_logits</span><span class=\"p\">)</span>\n</code></pre></div>\nTurns those relevance scores into probabilities that add up to 1, so the model can treat them as \"how much attention to pay to each earlier letter\".</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">head_out</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"nb\">sum</span><span class=\"p\">(</span><span class=\"n\">attn_weights</span><span class=\"p\">[</span><span class=\"n\">t</span><span class=\"p\">]</span> <span class=\"o\">*</span> <span class=\"n\">v_h</span><span class=\"p\">[</span><span class=\"n\">t</span><span class=\"p\">][</span><span class=\"n\">j</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">t</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">v_h</span><span class=\"p\">)))</span> <span class=\"k\">for</span> <span class=\"n\">j</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"n\">head_dim</span><span class=\"p\">)]</span>\n<span class=\"n\">x_attn</span><span class=\"o\">.</span><span class=\"n\">extend</span><span class=\"p\">(</span><span class=\"n\">head_out</span><span class=\"p\">)</span>\n</code></pre></div>\nFor each number position, blend together the earlier positions' values, weighted by how much attention each one got. <code>.extend</code> adds all of <code>head_out</code>'s numbers onto the end of <code>x_attn</code>, as opposed to <code>.append</code>, which would add the whole list as one item.</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"n\">linear</span><span class=\"p\">(</span><span class=\"n\">x_attn</span><span class=\"p\">,</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"sa\">f</span><span class=\"s1\">'layer</span><span class=\"si\">{</span><span class=\"n\">li</span><span class=\"si\">}</span><span class=\"s1\">.attn_wo'</span><span class=\"p\">])</span>\n<span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"n\">a</span> <span class=\"o\">+</span> <span class=\"n\">b</span> <span class=\"k\">for</span> <span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"ow\">in</span> <span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">x_residual</span><span class=\"p\">)]</span>\n</code></pre></div>\nOne more matrix multiply combines the output of all 4 heads, and then the saved <code>x_residual</code> is added back in, number by number.</span>\n<span class=\"paragraph\"><strong>The MLP block</strong> repeats the same residual pattern: save <code>x</code>, rescale it, multiply by a table of learned numbers to expand it to 64 numbers, zero out any negative ones (<code>.relu()</code>, short for \"rectified linear unit\" \u2014 keep positive numbers, replace negative ones with 0), multiply by another table to shrink back to 16 numbers, then add the earlier residual back. This is where the model does most of its \"thinking\" about one position on its own, separate from looking at earlier ones.</span>\n<span class=\"paragraph\"><div class=\"language-python codehilite\"><pre><span></span><code><span class=\"n\">logits</span> <span class=\"o\">=</span> <span class=\"n\">linear</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">state_dict</span><span class=\"p\">[</span><span class=\"s1\">'lm_head'</span><span class=\"p\">])</span>\n<span class=\"k\">return</span> <span class=\"n\">logits</span>\n</code></pre></div>\nOne last matrix multiply turns the final 16 numbers into 27 scores, one per possible next letter (26 letters plus the BOS end-of-name marker). <code>return</code> sends these scores back to whoever called the function.</span>\n<span class=\"paragraph\"><strong>In short:</strong> each position first mixes in attention (looking back at earlier letters and borrowing relevant information from them), then runs that result through its own local calculation (the MLP), and finally everything gets turned into 27 scores for what letter is likely to come next. Section 1's letter-counting did something similar by counting; this function does it with learned numbers and matrix multiplication instead, which is why it can generalize to patterns it never saw exactly.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
       "code_hash": "c664e5d4d14761311f20b888583e9741",
       "outputs": [
         {
@@ -292,13 +409,20 @@
       "console": []
     },
     {
-      "id": "ecfG",
+      "id": "xXTn",
       "code_hash": "069a4a60af0e1971135b659823683e5e",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;The client is ready.&#x27;</pre>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "Pvdt",
+      "id": "AjVT",
       "code_hash": "b19e7bb0a8cb559261e1877981cbffed",
       "outputs": [
         {
@@ -311,19 +435,33 @@
       "console": []
     },
     {
-      "id": "ZBYS",
-      "code_hash": "7a199360c3531dd9921a3e3c0accc5ed",
-      "outputs": [],
+      "id": "JODP",
+      "code_hash": "7f4024fb7c3d41d180624df0bce78ce8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "aLJB",
+      "id": "NCOB",
       "code_hash": "f2ec8a421cf8149630fa7247dca7ab58",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">That's a helpful starting point! To narrow things down, I need a bit more from you:</span>\n<ol>\n<li><strong>Location</strong> \u2014 Which city/metro area (or region/state) are you considering? \"Good schools + big yard + quiet + ~$500K\" describes very different places depending on where you're looking.</li>\n<li><strong>Budget flexibility</strong> \u2014 Is $500K a hard ceiling, or is there some wiggle room?</li>\n<li><strong>\"Big yard\"</strong> \u2014 Roughly how much land? A quarter acre? Half acre? An acre+?</li>\n<li><strong>Quiet</strong> \u2014 Do you mean a low-traffic suburban street, a rural setting, or just not on a busy road?</li>\n<li><strong>Schools</strong> \u2014 Do you need K\u201312 quality, or is a specific level (e.g., strong high school) the priority?</li>\n<li><strong>House size</strong> \u2014 How many bedrooms/bathrooms, and any must-haves (garage, home office, etc.)?</li>\n<li><strong>Timeline</strong> \u2014 Buying soon, or just exploring?</li>\n</ol>\n<span class=\"paragraph\">If you're not tied to a location yet, tell me what matters most (climate, job access, cost of living, proximity to family, etc.) and I can suggest regions where that budget buys a quiet house with a big yard in a good school district.</span></span>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "nHfw",
+      "id": "aqbW",
       "code_hash": "97b2e626f32a96ebc29e142d81181ca6",
       "outputs": [
         {
@@ -336,13 +474,20 @@
       "console": []
     },
     {
-      "id": "xXTn",
+      "id": "TRpd",
       "code_hash": "899834b17ed75ed90bd2825a3a769639",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-json-output data-json-data='{&quot;model&quot;:&quot;deepseek/deepseek-v4.1-flash-1017&quot;,&quot;max_tokens&quot;:300,&quot;thinking&quot;:{&quot;type&quot;:&quot;disabled&quot;},&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;We want a quiet house with a big yard, somewhere with good schools, for about 500,000.&quot;}]}' data-value-types='&quot;json&quot;'></marimo-json-output>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "AjVT",
+      "id": "TXez",
       "code_hash": "561344325a9103dff6f4d060451c3a10",
       "outputs": [
         {
@@ -355,19 +500,33 @@
       "console": []
     },
     {
-      "id": "pHFh",
-      "code_hash": "12c63f95256245d399c86952e9ce22f7",
-      "outputs": [],
+      "id": "dNNg",
+      "code_hash": "fb980c988b611b567ba88a9d6d9c67ac",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "NCOB",
+      "id": "yCnT",
       "code_hash": "4bf34f554c2e15c0f323525cbcc1dbc2",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"price\": 500000, \"county\": \"Middlesex\", \"bedrooms\": 3}"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "aqbW",
+      "id": "wlCL",
       "code_hash": "ab23f65325a672a291545cb0520e5355",
       "outputs": [
         {
@@ -380,13 +539,20 @@
       "console": []
     },
     {
-      "id": "TRpd",
+      "id": "kqZH",
       "code_hash": "104627ccc85ed80ae871ffb8d08f91f9",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[{\"price\": 500000, \"county\": null, \"bedrooms\": null}, {\"price\": 500000, \"county\": \"Middlesex\", \"bedrooms\": 3}, {\"price\": 500000, \"county\": \"Middlesex\", \"bedrooms\": 3}]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "TXez",
+      "id": "wAgl",
       "code_hash": "b580fb8c942dc863940f686d1e26a7fe",
       "outputs": [
         {
@@ -399,13 +565,20 @@
       "console": []
     },
     {
-      "id": "dNNg",
-      "code_hash": "5f5ea9adba997041f4b5f9b52e5569c5",
-      "outputs": [],
+      "id": "rEll",
+      "code_hash": "2f465d62f568ada63480d164615346ba",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[], [\"the price is not a number: 'about 800k'\", \"not a county in the database: 'Boston'\", \"the bedrooms is not a whole number: 'a few'\"]]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "yCnT",
+      "id": "dGlV",
       "code_hash": "7682667e03d6cd69d52b8799ff10932f",
       "outputs": [
         {
@@ -418,13 +591,20 @@
       "console": []
     },
     {
-      "id": "wlCL",
+      "id": "SdmI",
       "code_hash": "8b8992bb82ad5a1b63f325bd166aebbb",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[28, 351]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "kqZH",
+      "id": "lgWD",
       "code_hash": "7eee2c67cc877485ba1a75add655bf2e",
       "outputs": [
         {
@@ -437,13 +617,20 @@
       "console": []
     },
     {
-      "id": "wAgl",
+      "id": "yOPj",
       "code_hash": "209cc59f384515b2c38f2b34293ac77f",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"what the model wrote\": {\"price\": 500000, \"county\": \"x' OR '1'='1\", \"bedrooms\": 0}, \"problems check_values finds\": [\"not a county in the database: \\\"x' OR '1'='1\\\"\", \"the bedrooms is outside 1 to 10: 0\"], \"towns with the f-string\": 351}"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "rEll",
+      "id": "fwwy",
       "code_hash": "166b3815d4bb06745ad5ce5e02df66f8",
       "outputs": [
         {
@@ -456,13 +643,20 @@
       "console": []
     },
     {
-      "id": "dGlV",
+      "id": "LJZf",
       "code_hash": "73ab3ef74f897315d65b4a4f14b7e0f1",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[28, 0]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "SdmI",
+      "id": "urSm",
       "code_hash": "248f7e142ca6380ddb6a930c35df5da9",
       "outputs": [
         {
@@ -475,19 +669,33 @@
       "console": []
     },
     {
-      "id": "lgWD",
+      "id": "jxvo",
       "code_hash": "80d9d39e3133f4f8801a7fabad2d0cc0",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "yOPj",
+      "id": "mWxS",
       "code_hash": "b2e98182ee88c0b69e74b03673c322d4",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='mWxS-0' random-id='32ade737-5aa9-5577-2688-43eeb5ec51f1'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;town&#92;&quot;:&#92;&quot;Cambridge&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:3335},{&#92;&quot;town&#92;&quot;:&#92;&quot;Medford&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:4315},{&#92;&quot;town&#92;&quot;:&#92;&quot;Burlington&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:4345},{&#92;&quot;town&#92;&quot;:&#92;&quot;Woburn&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:4575},{&#92;&quot;town&#92;&quot;:&#92;&quot;Dracut&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:4835},{&#92;&quot;town&#92;&quot;:&#92;&quot;Newton&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:4845},{&#92;&quot;town&#92;&quot;:&#92;&quot;Stoneham&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:5030},{&#92;&quot;town&#92;&quot;:&#92;&quot;Waltham&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:5160},{&#92;&quot;town&#92;&quot;:&#92;&quot;Marlborough&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:5270},{&#92;&quot;town&#92;&quot;:&#92;&quot;Arlington&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:5335}]&quot;' data-total-rows='54' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;town&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;tax_on_this_house&quot;,[&quot;integer&quot;,&quot;i64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "fwwy",
+      "id": "CcZR",
       "code_hash": "8a8db74913553dfb5a49d5775149d9c7",
       "outputs": [
         {
@@ -500,13 +708,20 @@
       "console": []
     },
     {
-      "id": "LJZf",
+      "id": "YWSi",
       "code_hash": "afddc647b6441bbb643fb496b646db5e",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='YWSi-0' random-id='1783182c-c81c-75ab-1144-4ba8ba5ba02d'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;town&#92;&quot;:&#92;&quot;Canton&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:7800,&#92;&quot;typical_home_value&#92;&quot;:868560,&#92;&quot;income_per_person&#92;&quot;:73374},{&#92;&quot;town&#92;&quot;:&#92;&quot;Norwood&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:7856,&#92;&quot;typical_home_value&#92;&quot;:719477,&#92;&quot;income_per_person&#92;&quot;:58355},{&#92;&quot;town&#92;&quot;:&#92;&quot;Braintree&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:8048,&#92;&quot;typical_home_value&#92;&quot;:726203,&#92;&quot;income_per_person&#92;&quot;:52904},{&#92;&quot;town&#92;&quot;:&#92;&quot;Weymouth&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:8096,&#92;&quot;typical_home_value&#92;&quot;:613486,&#92;&quot;income_per_person&#92;&quot;:45212},{&#92;&quot;town&#92;&quot;:&#92;&quot;Wellesley&#92;&quot;,&#92;&quot;tax_on_this_house&#92;&quot;:8136,&#92;&quot;typical_home_value&#92;&quot;:2020758,&#92;&quot;income_per_person&#92;&quot;:212430}]&quot;' data-total-rows='5' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;town&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;tax_on_this_house&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;typical_home_value&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;income_per_person&quot;,[&quot;integer&quot;,&quot;i64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "urSm",
+      "id": "zlud",
       "code_hash": "a6899f5ee1fea675f4fa3d283b80b4df",
       "outputs": [
         {
@@ -519,13 +734,20 @@
       "console": []
     },
     {
-      "id": "jxvo",
-      "code_hash": "750cb6b49ec2f17748c01ccc78db4b99",
-      "outputs": [],
+      "id": "tZnO",
+      "code_hash": "72f54ac42a2656ff28f64cf5b4bf1290",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[null, \"No label matched. Ask the buyer again.\"]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "mWxS",
+      "id": "xvXZ",
       "code_hash": "2b50d3c493e4f7106e70ed7b15b3b9a8",
       "outputs": [
         {
@@ -538,19 +760,33 @@
       "console": []
     },
     {
-      "id": "CcZR",
+      "id": "CLip",
       "code_hash": "e15f1731634a1c69b34d01b2245330f7",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>&#x27;County: Norfolk. Price of the house: $800,000. Towns compared: 28. Lowest tax: Canton, $7,800. Highest tax: Sharon, $13,720.&#x27;</pre>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "YWSi",
-      "code_hash": "950bfd753ae12791c2dcb0b93ecee032",
-      "outputs": [],
+      "id": "YECM",
+      "code_hash": "bed231a3b8f4e3446a29652ea93fd26b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"explanation\": \"In Norfolk County, among 28 towns compared, a $800,000 house would owe the lowest tax in Canton at $7,800 and the highest in Sharon at $13,720.\", \"numbers not in the facts\": []}"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "zlud",
+      "id": "cEAS",
       "code_hash": "3d5fc93e0e37851a7b3cade706d92e8d",
       "outputs": [
         {
@@ -563,7 +799,59 @@
       "console": []
     },
     {
-      "id": "tZnO",
+      "id": "SMUE",
+      "code_hash": "b2d232b12c6ad0c2e6adcdc27413b21b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"c-2\">C \u00b7 2</h2>\n<span class=\"paragraph\">Sentence with no town and no county: <em>\"We want a quiet house with a big yard, somewhere with good schools, for about 500,000.\"</em></span>\n<span class=\"paragraph\">The model did not respond the same way twice. In one call it returned <code>{\"price\": 500000, \"county\": null}</code> \u2014 it correctly admitted it had nothing to go on for county. In another call to the exact same sentence, it guessed a specific county anyway (the towns returned were all in Middlesex: Cambridge, Medford, Burlington, Woburn, Newton...), inventing a location nobody mentioned, probably because \"good schools\" statistically correlates with certain places in whatever text the model was trained on.</span>\n<span class=\"paragraph\">This is the same non-determinism Section 3 already showed with the Boston sentence: the model samples its answer, so the same input can come back different ways. Here it is worse, because one of those ways is quietly making something up instead of admitting it does not know.</span>\n<span class=\"paragraph\"><strong>What the product should do:</strong> never pass a guessed or missing county straight into the query. <code>check_values</code> already requires <code>county</code> to be one of the 14 real county names, so a <code>null</code> is correctly caught and rejected \u2014 good. But a confidently <em>invented</em> county (like the Middlesex guess) is a real county name, so it currently passes the check silently, even though nothing in the sentence supports it. A safer product would ask the model to explicitly say when the sentence does not mention a place, rather than guessing one, and then show the buyer a message like \"Please tell us what area you're interested in\" instead of returning a table as if the location were known.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iNxP",
+      "code_hash": "089b132adf322ba951c569fe5d489b4c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"c-3\">C \u00b7 3</h2>\n<span class=\"paragraph\">Changing one word in <code>INSTRUCTIONS</code> \u2014 the key name <code>\"county\"</code> to <code>\"town\"</code> \u2014 while leaving the rest of the sentence (\"one of these Massachusetts counties: ...\") unchanged, confused the model in a specific way. It still picked a real county name (<em>Middlesex</em>), but now filed it under the key <code>\"town\"</code> instead of <code>\"county\"</code>:</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>{\"price\": 500000, \"town\": \"Middlesex\"}\n</code></pre></div>\n<span class=\"paragraph\"><strong>Did <code>check_values</code> catch it?</strong> Yes, but not quite for the expected reason. <code>check_values</code> looks specifically for <code>values.get(\"county\")</code>. Since the dictionary no longer has a <code>\"county\"</code> key at all, that lookup returns <code>None</code>, which is not a real county name, so the check correctly reports <code>\"not a county in the database: None\"</code>. <code>find_towns</code> then showed the safe message instead of running a query with a missing value.</span>\n<span class=\"paragraph\">This was caught more by luck of the exact wording than by design: the check happens to look for the literal key name <code>\"county\"</code>, so any mismatch between what the instructions produce and what the code expects gets flagged as \"missing\", even though the model actually supplied a valid county, just under the wrong name. If <code>check_values</code> or <code>find_towns</code> had instead been written to read <code>values.get(\"town\")</code> too, this bug could have slipped through silently. The lesson: a prompt and the code reading its output must agree on key names exactly, and exercises like this are how you catch it when they do not.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YgxC",
+      "code_hash": "817beacd839b24e33359a9123746dca0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"c-4\">C \u00b7 4</h2>\n<span class=\"paragraph\">My sentence: <em>\"We want to live somewhere people tend to earn a lot, even if it costs more.\"</em> I predicted <code>highest income</code> before running it, and the model agreed, correctly matching the label, and <code>towns_by_priority</code> sorted Norfolk's towns by income per person (Dover, Wellesley, Cohasset, Needham, Westwood at the top).</span>\n<span class=\"paragraph\">A sentence that fits no label: <em>\"It is important to us that the commuter rail stops nearby.\"</em> This is about transportation, which none of the three labels (<code>lowest tax</code>, <code>cheapest homes</code>, <code>highest income</code>) cover. <code>choose_priority</code> returned <code>None</code>, and the code correctly showed <em>\"No label matched. Ask the buyer again.\"</em> \u2014 the model did not force the sentence into one of the three labels it was given.</span>\n<span class=\"paragraph\"><strong>How I would let it say that nothing fits:</strong> right now the model has no official way to say \"none of these apply\" \u2014 it either picks one of the three labels, or it says something else entirely (like a sentence of its own), which <code>choose_priority</code> then treats the same as a wrong answer by returning <code>None</code>. A clearer design would add a fourth option explicitly, such as <code>\"none of these\"</code>, to the list of labels in the system instructions, so the model has a real choice to say \"I don't have a match\" instead of being silently rejected by the code afterward. Then <code>choose_priority</code> could tell these two cases apart: the model saying \"none of these\" on purpose (a true negative) versus the model replying with gibberish or a label that does not exist (an actual error), and the product could word its follow-up question differently in each case \u2014 for the first, \"We don't sort by that yet, would you like one of these instead?\"; for the second, a generic \"please rephrase.\"</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iGVS",
+      "code_hash": "c6c17a3e110e4e01eb3282b4c8b9c17f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"c-5\">C \u00b7 5</h2>\n<span class=\"paragraph\">After deleting <em>\"and compute no new ones\"</em> from <code>explain_result</code>'s instructions \u2014 leaving only <em>\"Use only the numbers given\"</em> \u2014 <code>numbers_not_given</code> still returned an empty list on this run. The explanation stayed faithful to the facts: <em>\"In Norfolk County, among 28 towns compared, a $800,000 house would owe the lowest tax in Canton at $7,800 and the highest in Sharon at $13,720.\"</em> Every number there (28, 800,000, 7,800, 13,720) was already in <code>norfolk_facts</code>.</span>\n<span class=\"paragraph\">This does not mean the instruction change had no effect, only that this particular model, on this particular run, did not happen to invent a number without it. The phrase <em>\"compute no new ones\"</em> was a second, more specific guardrail on top of <em>\"use only the numbers given\"</em> \u2014 it explicitly blocks an easy failure mode, like the model adding up two given numbers or computing a difference and stating that new total as if it were one of the facts. Removing it makes the instruction weaker on paper, even if this one run still came out clean. A model answering by probability, as Section 1 showed, can behave differently on another call to the exact same prompt, so one clean run is not proof the guardrail was unnecessary \u2014 <code>numbers_not_given</code> exists precisely so a product keeps checking every time, rather than trusting instructions alone.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iXej",
       "code_hash": "8215f9ebc6f28525e2b517073c23577b",
       "outputs": [
         {
@@ -576,19 +864,33 @@
       "console": []
     },
     {
-      "id": "xvXZ",
+      "id": "EJmg",
       "code_hash": "5809e7899751aff59a1e34cc4df7359d",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>10</pre>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "CLip",
+      "id": "UmEG",
       "code_hash": "952d832927c900a4a13161c3ec5ac229",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='UmEG-0' random-id='d6bb31b3-9e79-7956-f076-dabd80239ef6'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;sentence&#92;&quot;:&#92;&quot;We want a house in Norfolk County for about &#36;650,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;650,000 Norfolk&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;650000 Norfolk&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Looking around Worcester, budget 400k.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;400,000 Worcester&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;400000 Worcester&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;A condo near Cambridge, 1.1 million dollars.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;1,100,000 Middlesex&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;1100000 Middlesex&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Something in Springfield for &#36;300,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;300,000 Hampden&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;300000 Hampden&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Our budget is half a million and we like Salem.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;500,000 Essex&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;500000 Essex&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Retiring to Barnstable on the Cape, around &#36;900,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;900,000 Barnstable&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;900000 Barnstable&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Close to Amherst for my job at the university, &#36;550,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;550,000 Hampshire&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;550000 Hampshire&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;A family home in Quincy, 750 thousand.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;750,000 Norfolk&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;750000 Norfolk&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;We are moving to Pittsfield and can spend &#36;350,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;350,000 Berkshire&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;350000 Berkshire&#92;&quot;,&#92;&quot;right&#92;&quot;:true},{&#92;&quot;sentence&#92;&quot;:&#92;&quot;Wellesley, a house with a yard, about &#36;1,200,000.&#92;&quot;,&#92;&quot;expected&#92;&quot;:&#92;&quot;1,200,000 Norfolk&#92;&quot;,&#92;&quot;the model&#92;&quot;:&#92;&quot;1200000 Norfolk&#92;&quot;,&#92;&quot;right&#92;&quot;:true}]&quot;' data-total-rows='10' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;sentence&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;expected&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;the model&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;right&quot;,[&quot;boolean&quot;,&quot;bool&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "YECM",
+      "id": "vEBW",
       "code_hash": "b6daee16131a700bb5e4f95a73e56bc2",
       "outputs": [
         {
@@ -601,13 +903,20 @@
       "console": []
     },
     {
-      "id": "cEAS",
+      "id": "kLmu",
       "code_hash": "f53135bff289c2f389b1bc822b90d182",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"right\": \"10 of 10\", \"input tokens\": 1086, \"output tokens\": 238, \"at most, in dollars\": \"text/plain+float:0.001223\"}"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "iXej",
+      "id": "IpqN",
       "code_hash": "84003f84435ac5373eb9c682c04b71d3",
       "outputs": [
         {
@@ -620,7 +929,7 @@
       "console": []
     },
     {
-      "id": "EJmg",
+      "id": "dxZZ",
       "code_hash": "a57f5a059bb36440f30715e4e8a3f06f",
       "outputs": [
         {
@@ -633,13 +942,20 @@
       "console": []
     },
     {
-      "id": "UmEG",
+      "id": "dlnW",
       "code_hash": "865d1103deca4f3a1789403fb4dab4cf",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "vEBW",
+      "id": "TTti",
       "code_hash": "089060aa5dc3d5bae2f4452380a6a37d",
       "outputs": [
         {
@@ -652,13 +968,20 @@
       "console": []
     },
     {
-      "id": "kLmu",
+      "id": "RKFZ",
       "code_hash": "112b9e18167809cc99ffcb4f1bf3b0c2",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[\"text/html:<marimo-ui-element object-id='RKFZ-0' random-id='c4684b6a-5080-4475-c6fa-4ab2e439253e'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;turn&#92;&quot;:1,&#92;&quot;stop_reason&#92;&quot;:&#92;&quot;tool_use&#92;&quot;,&#92;&quot;blocks&#92;&quot;:&#92;&quot;tool_use&#92;&quot;,&#92;&quot;tokens read&#92;&quot;:328},{&#92;&quot;turn&#92;&quot;:2,&#92;&quot;stop_reason&#92;&quot;:&#92;&quot;end_turn&#92;&quot;,&#92;&quot;blocks&#92;&quot;:&#92;&quot;text&#92;&quot;,&#92;&quot;tokens read&#92;&quot;:396}]&quot;' data-total-rows='2' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;turn&quot;,[&quot;integer&quot;,&quot;i64&quot;]],[&quot;stop_reason&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;blocks&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;tokens read&quot;,[&quot;integer&quot;,&quot;i64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>\", \"{\\\"price\\\": 500000, \\\"county\\\": \\\"Middlesex\\\"}\"]"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "IpqN",
+      "id": "IaQp",
       "code_hash": "8d07ad672f017b5f2307c7730910e210",
       "outputs": [
         {
@@ -671,7 +994,7 @@
       "console": []
     },
     {
-      "id": "dxZZ",
+      "id": "IWgg",
       "code_hash": "94e0bb50118bcbbb38ef1f468d4fb3ac",
       "outputs": [
         {
@@ -684,7 +1007,7 @@
       "console": []
     },
     {
-      "id": "dlnW",
+      "id": "fCoF",
       "code_hash": "4bdf19d75b098f4a87f52f629791d26b",
       "outputs": [
         {
