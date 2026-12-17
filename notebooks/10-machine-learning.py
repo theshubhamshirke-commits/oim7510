@@ -917,6 +917,71 @@ def _(mo):
     return
 
 
+@app.cell
+def _(mo):
+    mo.md(r"""
+    My project could predict how much a new expense is likely to cost. It would learn from the 180 past expenses in the BabsonAI Labs database. Each row represents one expense, and its recorded dollar amount is the known answer the model would learn from. To make a prediction, it would use the project, the project's budget, and the expense category, such as GPU cloud.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    My baseline would be the typical past cost for an expense in the same category. For example, for a new GPU cloud expense, I’d use the median of earlier GPU cloud expenses. If the category were new, I’d use the median across all earlier expenses.
+
+    To test it, I’d set aside the most recent expenses and use only the older ones to train the model and calculate the baseline. Then I’d have both predict each expense I set aside and compare their predictions with the recorded amounts. I’d measure how many dollars off each was, on average, counting both overestimates and underestimates. I’d show users the model’s estimate only if it beat the baseline on those unseen expenses, and I’d tell them its average error.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Predicting project expense amounts
+
+    I used 180 recorded expenses from the fictional BabsonAI Labs course database to test whether the project, its budget, and the expense category could help predict the cost of a new expense.
+
+    **The category median gave the better estimate on the test rows.** Its average absolute error was $691.41 compared with $753.98 for the decision tree. Based on this test, I would use the median past expense in the same category as the estimate.
+
+    ## 4. Prepare the rows
+
+    Each row represented one expense. The inputs were the project, its budget, and the expense category. The value to predict was the recorded expense amount in dollars. I ordered the rows by expense date so that predictions used only information from earlier expenses.
+
+    [Expense data](https://github.com/theshubhamshirke-commits/project-budget-monitor/blob/main/db/data/expenses.csv) · [Project budgets](https://github.com/theshubhamshirke-commits/project-budget-monitor/blob/main/db/data/projects.csv)
+
+    ## 5. Train and evaluate
+
+    I trained a decision tree on the earliest 137 expenses and evaluated it on the next 31, from August and September 2026. My baseline predicted the median past expense in the same category. I measured average absolute error in dollars so that overestimates and underestimates both counted.
+
+    ## 6. Refine the model
+
+    I compared two tree depths using the 31 validation expenses. The tree with a maximum depth of four had an average error of $424.23, compared with $425.85 for a maximum depth of two. I selected the four-level tree before looking at the October results.
+
+    ## 7. Test on unseen expenses
+
+    I trained the selected tree again and recalculated the category medians using all 168 pre-October expenses. I then predicted the 12 October expenses and compared both estimates with the actual amounts.
+
+    | Date (2026) | Expense ID | Category | Baseline estimate | Model prediction | Actual cost |
+    |---|---:|---|---:|---:|---:|
+    | Oct 1 | 12 | GPU cloud | $2,293.79 | $2,428.75 | $1,000.28 |
+    | Oct 2 | 159 | Data labeling | $606.03 | $684.83 | $568.00 |
+    | Oct 6 | 101 | Data labeling | $606.03 | $684.83 | $193.12 |
+    | Oct 11 | 15 | Data labeling | $606.03 | $684.83 | $1,020.44 |
+    | Oct 12 | 70 | Software | $238.57 | $243.21 | $158.12 |
+    | Oct 14 | 91 | Data labeling | $606.03 | $399.66 | $614.57 |
+    | Oct 22 | 141 | GPU cloud | $2,293.79 | $3,713.30 | $3,932.45 |
+    | Oct 24 | 104 | GPU cloud | $2,293.79 | $2,428.75 | $1,151.70 |
+    | Oct 25 | 23 | GPU cloud | $2,293.79 | $3,713.30 | $991.76 |
+    | Oct 27 | 167 | GPU cloud | $2,293.79 | $2,428.75 | $1,759.32 |
+    | Oct 30 | 174 | GPU cloud | $2,293.79 | $2,428.75 | $1,002.27 |
+    | Oct 31 | 13 | Data labeling | $606.03 | $684.83 | $746.34 |
+
+    The tree predicted $3,713.30 for two GPU cloud expenses. On October 22, the actual charge was $3,932.45. Three days later, it was $991.76. The historical expense rows record the category and amount, but they do not include the GPU configuration or hours behind each bill. Those details could help explain the difference.
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
