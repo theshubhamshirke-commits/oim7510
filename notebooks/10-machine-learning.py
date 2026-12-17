@@ -15,7 +15,7 @@
 
 import marimo
 
-__generated_with = "0.26.1"
+__generated_with = "0.24.2"
 app = marimo.App(width="medium", sql_output="polars")
 
 
@@ -271,7 +271,7 @@ def _(mo):
 
 @app.cell
 def _(datetime, pl, sales_clean):
-    def customer_table(cutoff, days=90):
+    def customer_table(cutoff, days=30):
         before = sales_clean.filter(pl.col("InvoiceDate") < cutoff)
         bought = pl.col("InvoiceDate").filter(~pl.col("cancelled"))
         customers = (
@@ -282,6 +282,7 @@ def _(datetime, pl, sales_clean):
                 pl.col("InvoiceNo").filter(~pl.col("cancelled")).n_unique().alias("orders"),
                 pl.col("amount").sum().round(2).alias("spend"),
                 (pl.col("Country").first() == "United Kingdom").cast(pl.Int8).alias("uk"),
+                pl.col("StockCode").filter(~pl.col("cancelled")).n_unique().alias("n_products"),
             )
             .filter(pl.col("orders") > 0, pl.col("spend") > 0)
         )
@@ -391,13 +392,14 @@ def _(mo):
 @app.cell
 def _():
     from sklearn.dummy import DummyClassifier
-    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score
     from sklearn.model_selection import cross_val_score
 
     return (
         DummyClassifier,
+        HistGradientBoostingClassifier,
         LogisticRegression,
         RandomForestClassifier,
         accuracy_score,
@@ -482,6 +484,38 @@ def _(mo):
     2. Do the same for `log_orders` alone. In a markdown cell under it, explain which of the two features tells the model more about whether a customer comes back, and the number that shows it.
 
     **Going further.** Change `days=90` in `customer_table` to `days=30` and run the notebook again. How do the baseline and the model change? In a markdown cell, explain why.
+    """)
+    return
+
+
+@app.cell
+def _(LogisticRegression, validation_accuracy):
+    validation_accuracy(LogisticRegression(), ["days_since_last"])
+    return
+
+
+@app.cell
+def _(LogisticRegression, validation_accuracy):
+    validation_accuracy(LogisticRegression(), ["log_orders"])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    Of the two, `log_orders` alone tells the model more. Its validation accuracy is 0.685, against 0.634 for `days_since_last` alone, so a logistic regression reads more signal in how many orders a customer has placed than in how recently they last ordered.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Going further, with `days=30`.** The baseline rose from 0.506 to 0.724, and the logistic regression rose from 0.695 to 0.776.
+
+    With only 30 days to buy again instead of 90, fewer customers do it, so the two answers, yes and no, are no longer close to a 50-50 split: most customers now answer no. `DummyClassifier` always predicts the more common answer, so when one answer is rare, always guessing the common one is right more often, and the baseline climbs. The model's accuracy climbs too, for the same reason: it is scored on the same lopsided mix of answers, so it has to predict only no to be right most of the time.
+
+    This does not mean the 30-day model is better at telling who will buy again. It only has an easier target to be right about by chance, which is exactly why a model is always compared with a baseline on the same rows: the gap between them, not either number alone, measures how much the model actually learned. The gap is 0.189 with `days=90` and 0.052 with `days=30`, so the model with 90 days learns more beyond the baseline.
     """)
     return
 
@@ -667,6 +701,70 @@ def _(mo):
 
     **Going further.** Add a feature of your own to `customer_table`, such as the number of different products a customer bought, or the average size of their orders, and see whether it helps.
     """)
+    return
+
+
+@app.cell
+def _(HistGradientBoostingClassifier, more_features, validation_accuracy):
+    validation_accuracy(HistGradientBoostingClassifier(random_state=0), more_features)
+    return
+
+
+@app.cell
+def _(
+    HistGradientBoostingClassifier,
+    accuracy_score,
+    more_features,
+    training_features,
+    validation_accuracy,
+):
+    boosted_model = HistGradientBoostingClassifier(random_state=0).fit(
+        training_features.select(more_features), training_features["bought_again"]
+    )
+    {
+        "validation": validation_accuracy(
+            HistGradientBoostingClassifier(random_state=0), more_features
+        ),
+        "training customers": round(
+            accuracy_score(
+                training_features["bought_again"],
+                boosted_model.predict(training_features.select(more_features)),
+            ),
+            3,
+        ),
+    }
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Is it overfitting? Yes, a little. Training accuracy (0.869) is higher than validation accuracy (0.751), a gap of about 0.12. That's a real gap, meaning it's memorizing some noise in the training rows that doesn't carry over — but it's a smaller gap than the plain random forest's, which was essentially perfect (1.0) on training versus 0.64 validation. So this model overfits less than the untuned forest.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    I would give the marketing team the **logistic regression on `first_features`** (`days_since_last` and `log_orders`). Comparing validation accuracies only:
+
+    | Model | Validation accuracy |
+    |---|---|
+    | Logistic regression, `first_features` | 0.776 |
+    | Logistic regression, `more_features` | 0.774 |
+    | Random forest, `min_samples_leaf=10`, `more_features` | 0.772 |
+    | HistGradientBoostingClassifier, `more_features` | 0.751 |
+
+    The four models land within about 0.025 of each other, so none of the extra features or extra flexibility buys a real improvement. Since the simplest model is at least as accurate as the rest, and it is the only one whose coefficients a person can read and explain to the marketing team, it is the one to use.
+    """)
+    return
+
+
+@app.cell
+def _(LogisticRegression, more_features, validation_accuracy):
+    my_features = more_features + ["n_products"]
+    validation_accuracy(LogisticRegression(), my_features)
     return
 
 
