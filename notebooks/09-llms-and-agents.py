@@ -658,7 +658,7 @@ def _(MODEL, client, county_names, json, text_of):
             return {"not a JSON object": text_of(model_reply)}, model_reply
         return values, model_reply
 
-    return (ask_for_values,)
+    return ask_for_values, read_json
 
 
 @app.cell
@@ -1046,6 +1046,7 @@ def _():
         ("A family home in Quincy, 750 thousand.", 750_000, "Norfolk"),
         ("We are moving to Pittsfield and can spend $350,000.", 350_000, "Berkshire"),
         ("Wellesley, a house with a yard, about $1,200,000.", 1_200_000, "Norfolk"),
+        ("Lowell is perfect for us. We make 1.2 million a year combined and want to spend about a quarter of that on a house.", 300_000, "Middlesex"),
     ]
     len(TEST_SENTENCES)
     return (TEST_SENTENCES,)
@@ -1106,6 +1107,89 @@ def _(mo):
 
     **Going further.** Write a second version of `INSTRUCTIONS`, such as one that gives an example sentence and its JSON. Run the same 10 sentences with each version and compare the count and the cost.
     """)
+    return
+
+
+@app.cell
+def _(test_results):
+    test_results.tail(1)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## D · 1/2
+
+    **Count:** 11 of 11 sentences came back right, including the new one about Lowell that required computing a quarter of \$1.2 million.
+
+    **Cost of one request:** the whole test of 11 sentences cost at most \$0.001358, so one request costs about \$0.001358 ÷ 11 ≈ **\$0.000124** (about a hundredth of a cent).
+
+    **Cost for 1,000 people, once a day, for a month:** 1,000 people × 1 request/day × 30 days = 30,000 requests. At \$0.000124 each, that is about 30,000 × \$0.000124 ≈ **\$3.71** for the month.
+
+    Most of each request's tokens are the instructions (the list of counties), sent again every time, so a shorter prompt or a cached system message would lower this further.
+    """)
+    return
+
+
+@app.cell
+def _(MODEL, client, county_names, json, read_json, text_of):
+    INSTRUCTIONS_V2 = (
+        "Read what a home buyer wrote. Reply with JSON only, with three keys: "
+        '"price", the price of the house in dollars as a number, '
+        '"county", one of these Massachusetts counties: ' + ", ".join(county_names) + ", and "
+        '"bedrooms", the number of bedrooms wanted, as a whole number. '
+        'For example, for "A family home in Quincy, 750 thousand, 3 bedrooms." '
+        'reply with {"price": 750000, "county": "Norfolk", "bedrooms": 3}.'
+    )
+
+    def ask_for_values_v2(sentence):
+        model_reply = client.messages.create(
+            model=MODEL,
+            max_tokens=300,
+            thinking={"type": "disabled"},
+            system=INSTRUCTIONS_V2,
+            messages=[{"role": "user", "content": sentence}],
+        )
+        try:
+            values = read_json(text_of(model_reply))
+        except json.JSONDecodeError:
+            return {"not JSON": text_of(model_reply)}, model_reply
+        if not isinstance(values, dict):
+            return {"not a JSON object": text_of(model_reply)}, model_reply
+        return values, model_reply
+
+    return (ask_for_values_v2,)
+
+
+@app.cell
+def _(TEST_SENTENCES, ask_for_values, ask_for_values_v2, pl):
+    _ten_sentences = TEST_SENTENCES[:10]
+
+    def _run_test(ask_function, sentences):
+        _rows = []
+        _input_tokens = _output_tokens = 0
+        for _sentence, _expected_price, _expected_county in sentences:
+            _values, _reply = ask_function(_sentence)
+            _input_tokens += _reply.usage.input_tokens + (_reply.usage.cache_read_input_tokens or 0)
+            _output_tokens += _reply.usage.output_tokens
+            _right = (
+                _values.get("price") == _expected_price
+                and _values.get("county") == _expected_county
+            )
+            _rows.append(_right)
+        _dollars = _input_tokens * 0.60 / 1_000_000 + _output_tokens * 2.40 / 1_000_000
+        return {
+            "right": f"{sum(_rows)} of {len(_rows)}",
+            "input tokens": _input_tokens,
+            "output tokens": _output_tokens,
+            "at most, in dollars": round(_dollars, 6),
+        }
+
+    pl.DataFrame([
+        {"version": "V1 (no example)", **_run_test(ask_for_values, _ten_sentences)},
+        {"version": "V2 (with example)", **_run_test(ask_for_values_v2, _ten_sentences)},
+    ])
     return
 
 
